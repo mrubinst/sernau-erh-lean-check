@@ -1,0 +1,35 @@
+NAME:
+   landrun - Run a command in a Landlock sandbox
+
+USAGE:
+   landrun [global options]
+
+VERSION:
+   0.2.0
+
+GLOBAL OPTIONS:
+   --log-level string                             Set logging level (error, info, debug) (default: "error") [$LANDRUN_LOG_LEVEL]
+   --ro string [ --ro string ]                    Allow read-only access to this path
+   --rox string [ --rox string ]                  Allow read-only access with execution to this path
+   --rw string [ --rw string ]                    Allow read-write access to this path
+   --rwx string [ --rwx string ]                  Allow read-write access with execution to this path
+   --unix string [ --unix string ]                Allow connect(2)/sendmsg(2) on this pathname UNIX domain socket (Landlock ABI v9+)
+   --bind-tcp string [ --bind-tcp string ]        Allow binding to these TCP ports (single port or range, e.g. 8080 or 32000-32768; Landlock ABI v4+); with --unrestricted-network, TCP binding stays restricted to these ports
+   --connect-tcp string [ --connect-tcp string ]  Allow connecting to these TCP ports (single port or range, e.g. 443 or 32000-32768; Landlock ABI v4+)
+   --bind-udp string [ --bind-udp string ]        Allow binding to these UDP ports (single port or range; Landlock ABI v10+); with --unrestricted-network, UDP binding stays restricted to these ports plus ephemeral port 0
+   --connect-udp string [ --connect-udp string ]  Allow connecting/sending to these UDP ports (single port or range; Landlock ABI v10+); also allows binding ephemeral port 0, which unbound sockets need to send
+   --restrict-bind-tcp                            With --unrestricted-network, still deny TCP binding except to --bind-tcp ports (Landlock ABI v4+; no effect otherwise)
+   --restrict-bind-udp                            With --unrestricted-network, still deny UDP binding except to --bind-udp ports and ephemeral port 0 (Landlock ABI v10+; no effect otherwise)
+   --best-effort                                  Run even if the kernel cannot enforce options passed explicitly (e.g. --connect-udp needs Landlock ABI v10), skipping those restrictions with a warning; without Landlock (or on ABI v1 with --rw/--rwx on a directory) the command runs unsandboxed
+   --env string [ --env string ]                  Environment variables to pass to the sandboxed command (KEY=VALUE or just KEY to pass current value)
+   --unrestricted-filesystem                      Allow unrestricted filesystem access
+   --unrestricted-network                         Allow unrestricted network access; TCP/UDP binding stays restricted if --bind-tcp/--bind-udp or --restrict-bind-tcp/--restrict-bind-udp are given
+   --unrestricted-scoped                          Allow unrestricted IPC scoping (do not restrict abstract UNIX sockets and signals; Landlock ABI v6+)
+   --ignore-missing                               Gracefully ignore paths that do not exist instead of failing
+   --log-disable-originating                      Disable audit logging of denials from the originating process (Landlock ABI v7+)
+   --log-enable-subprocesses                      Enable audit logging of denials after execve(2) in subprocesses (Landlock ABI v7+)
+   --log-disable-subdomains                       Disable audit logging of denials from nested Landlock domains (Landlock ABI v7+)
+   --ldd                                          Automatically detect and add library dependencies to --rox
+   --add-exec                                     Automatically add the executable path to --rox
+   --help, -h                                     show help
+   --version, -v                                  print the version

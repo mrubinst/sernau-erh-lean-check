@@ -9,3 +9,15 @@
 2026-12-19T14:47:28Z cpu162 closure: 542 repository modules under Theorems.Riemann; 581 with Statements, Challenge and CheckERH; # external roots: Mathlib
 2026-12-19T14:47:29Z cpu162 scan: axiom 9 sorry 288 admit 1 native_decide 0 implemented_by 0 extern 0 unsafe 0 ofReduceBool 0 run_cmd 0 initialize 0 addDecl 0 csimp 0 #eval 0 debug.skipKernelTC 0 opaque 0 macro 17 elab 0 syntax 2 
 2026-12-19T14:47:29Z cpu162 build begin (lake build Statements Challenge ChallengeERHMathlib Theorems.Riemann CheckERH) lean=Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-19T14:58:40Z cpu162 build ok 671s (582 lines of progress; errors: 0)
+2026-12-19T14:58:44Z cpu162 axioms begin (OurAxioms.lean)
+2026-12-19T14:58:53Z cpu162 axioms rc=0: 5 of 5 theorems depend exactly on [propext, Classical.choice, Quot.sound]; sorryAx: 0
+2026-12-19T14:58:53Z cpu162 comparator erh begin (lake comparator --paranoid --config comparator-erh.json --inadvisably-no-sandbox, inside landrun)
+2026-12-19T14:58:53Z cpu162 export begin (leanexport CheckERH, five theorems)
+2026-12-19T14:58:53Z cpu162 replay begin (leanchecker on each of 581 modules, 64 at a time)
+2026-12-19T14:58:53Z cpu162 comparator erh FAILED rc=1 0s: Command exited with non-zero status 1
+2026-12-19T14:58:53Z cpu162 comparator erh-mathlib begin (lake comparator --paranoid --config comparator-erh-mathlib.json --inadvisably-no-sandbox, inside landrun)
+2026-12-19T14:58:53Z cpu162 comparator erh-mathlib FAILED rc=1 0s: Command exited with non-zero status 1
+2026-12-19T14:58:53Z cpu162 comparator finished
+2026-12-19T14:59:13Z cpu162 comparator rerun: the first attempt never started (landrun needs -- before the command; our script error)
+2026-12-19T14:59:13Z cpu162 comparator erh begin (lake comparator --paranoid --config comparator-erh.json --inadvisably-no-sandbox, inside landrun)

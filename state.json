@@ -8,7 +8,7 @@
   "wait",
   "In progress"
  ],
- "where": "Build: {{build_jobs}} Lake jobs done (Mathlib's files come from its cache), {{build_errors}} errors so far.",
+ "where": "Build finished with 0 errors; the five theorems use only the three standard axioms. Running now: the kernel replay of every module ({{replay_ok}} of {{total}} accepted so far, {{replay_bad}} rejected), six checkers on the export, and the comparator in paranoid mode.",
  "pct": null,
  "note": "Kernels: nanoda {{k_nanoda}}; con-ron {{k_conron}}; con-leche {{k_conleche}}; Lean {{k_lean}}; Lean paranoid {{k_paranoid}}; lean4lean {{k_lean4lean}}. Comparator: {{cmp_erh}} / {{cmp_erh-mathlib}}.",
  "checklist": [
@@ -33,32 +33,40 @@
    "how": "In the {{total}} files: no <code>axiom</code> declaration, and no <code>native_decide</code>, <code>implemented_by</code>, <code>extern</code>, <code>unsafe</code>, <code>ofReduceBool</code>, <code>run_cmd</code>, <code>initialize</code>, <code>addDecl</code>, <code>csimp</code>, <code>#eval</code>, <code>opaque</code> or <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in <code>Challenge.lean</code>, where it stands for the proofs to be supplied. The words &ldquo;axiom&rdquo; and &ldquo;admit&rdquo; occur only in comments. Two files define tactic macros (<code>Lib/Circuit</code>, <code>Lib/Elimination/Tactic</code>); tactics only produce terms that the kernel then checks. A text scan is a first filter; the authoritative checks are the rows below (<a href=\"scan.txt\">scan.txt</a>)."
   },
   {
-   "status": "run",
+   "status": "done",
    "what": "Compile",
-   "how": "<code>lake build Statements Challenge ChallengeERHMathlib Theorems.Riemann CheckERH</code> with Lean v4.36.0 against Mathlib's prebuilt cache. <code>CheckERH.lean</code> does not compile unless each of the five theorems has its stated type and depends only on the three standard axioms (<code>#guard_msgs</code> on <code>#print axioms</code>)."
+   "how": "<strong>{{total}} modules of the closure built, 0 errors</strong>, with Lean v4.36.0 against Mathlib's prebuilt cache: <code>lake build Statements Challenge ChallengeERHMathlib Theorems.Riemann CheckERH</code> took 11 min 11 s on cpu162 (finished 2026-12-19 14:58:40 UTC). <code>CheckERH.lean</code> compiles only if each of the five theorems has its stated type and depends only on the three standard axioms (<code>#guard_msgs</code> on <code>#print axioms</code>); it compiled."
   },
   {
-   "status": "todo",
+   "status": "done",
    "what": "<code>#print axioms</code>, by us",
-   "how": "Our own file <a href=\"scripts/addons/OurAxioms.lean\">OurAxioms.lean</a> prints the axioms and types of the five theorems. Output: <a href=\"our_axioms.out\">our_axioms.out</a>."
+   "how": "Our own file <a href=\"scripts/addons/OurAxioms.lean\">OurAxioms.lean</a>: <strong>each of the five theorems depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code></strong>; no <code>sorryAx</code>. The printed types agree with the statements above. Output: <a href=\"our_axioms.out\">our_axioms.out</a>."
   },
   {
-   "status": "todo",
+   "status": "run",
    "what": "Kernel replay of every module (<code>leanchecker</code>)",
    "how": "For each of the {{total}} modules, load its imports and re-add every declaration it defines through the Lean kernel. Accepted: {{replay_ok}}; rejected: {{replay_bad}}."
   },
   {
-   "status": "todo",
+   "status": "run",
    "what": "Five independent kernels and the paranoid kernel on the export",
    "how": "The five theorems with everything they depend on are exported by <code>leanexport</code> (the exporter the comparator uses), and the export is read by each checker shipped with Lean v4.36.0, which re-checks every declaration with its own implementation of the type theory and allows only the three axioms.<table class=\"k\"><tr><td>nanoda (Rust)</td><td>{{k_nanoda}}</td></tr><tr><td>con-ron</td><td>{{k_conron}}</td></tr><tr><td>con-leche</td><td>{{k_conleche}}</td></tr><tr><td>lean4lean</td><td>{{k_lean4lean}}</td></tr><tr><td>Lean kernel on the export (<code>leanchecker --from-export</code>)</td><td>{{k_lean}}</td></tr><tr><td>Lean kernel, paranoid build (<code>leanchecker-paranoid</code>)</td><td>{{k_paranoid}}</td></tr></table>Logs: <a href=\"https://github.com/mrubinst/sernau-erh-lean-check/tree/main/kernels\">kernels/</a>."
   },
   {
-   "status": "todo",
+   "status": "run",
    "what": "Comparator, paranoid mode",
    "how": "<code>lake comparator --paranoid</code> exports the challenge and the solution, checks that each theorem proves the statement of the challenge file and uses only the three axioms, and runs the Lean kernel and all five external checkers on the export. Two runs: with the repository's <code>Challenge.lean</code> ({{cmp_erh}}), and with <code>ChallengeERHMathlib.lean</code>, the same five statements on Mathlib alone ({{cmp_erh-mathlib}}). The comparator's own sandbox (<code>bwrap</code>) cannot create user namespaces on this machine, so we run it with <code>--inadvisably-no-sandbox</code> inside a Landlock sandbox (landrun) that lets it write only in our working directory."
   }
  ],
  "log": [
+  {
+   "t": "2026-12-19 14:59 UTC",
+   "text": "Build finished: {{total}} modules, 0 errors, 11 min 11 s. <code>#print axioms</code>: all five theorems depend only on the three standard axioms. Kernel replay, export and comparator started."
+  },
+  {
+   "t": "2026-12-19 14:59 UTC",
+   "text": "Comparator restarted: the first attempt did not start because our script passed its options to landrun (a missing <code>--</code>); not a finding about the proof."
+  },
   {
    "t": "2026-12-19 14:47 UTC",
    "text": "Import closure computed ({{riemann_total}} modules under <code>Theorems.Riemann</code>) and scanned; build started."

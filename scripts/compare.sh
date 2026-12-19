@@ -14,7 +14,7 @@ LR="/u/mrubinst/oaierh/tools/landrun --best-effort --rox / --rwx /tmp/mrubinst_c
 for c in ${@:-erh erh-mathlib}; do
   st "comparator $c begin (lake comparator --paranoid --config comparator-$c.json --inadvisably-no-sandbox, inside landrun)"
   t0=$(date +%s)
-  /usr/bin/time -v $LR lake comparator --paranoid --config comparator-$c.json --inadvisably-no-sandbox > $L/comparator.$c.log 2> $L/comparator.$c.err; rc=$?
+  /usr/bin/time -v $LR -- $HOME/.elan/bin/lake comparator --paranoid --config comparator-$c.json --inadvisably-no-sandbox > $L/comparator.$c.log 2> $L/comparator.$c.err; rc=$?
   dt=$(( $(date +%s) - t0 ))
   if [ $rc -eq 0 ]; then st "comparator $c ok ${dt}s: $(tail -1 $L/comparator.$c.log | cut -c1-120)"; else st "comparator $c FAILED rc=$rc ${dt}s: $(grep -v "^\s" $L/comparator.$c.err | tail -1 | cut -c1-160)"; fi
 done

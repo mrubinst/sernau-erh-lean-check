@@ -1,0 +1,28 @@
+'Theorems.riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.generalizedRiemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.extendedRiemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.extendedRiemannHypothesis_entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.exists_continuation_dedekindZeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Theorems.riemannHypothesis : RiemannHypothesis
+@Theorems.generalizedRiemannHypothesis : ∀ {N : ℕ} [inst : NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ},
+  DirichletCharacter.LFunction χ s = 0 → 0 < s.re → s.re < 1 → s.re = 1 / 2
+Theorems.extendedRiemannHypothesis : ∀ (K : Type) [inst : Field K] [inst_1 : NumberField K] {ζ : ℂ → ℂ},
+  DifferentiableOn ℂ ζ {1}ᶜ →
+    (∀ (s : ℂ), 1 < s.re → ζ s = NumberField.dedekindZeta K s) → ∀ {s : ℂ}, ζ s = 0 → 0 < s.re → s.re < 1 → s.re = 1 / 2
+Theorems.extendedRiemannHypothesis_entire : ∀ (K : Type) [inst : Field K] [inst_1 : NumberField K],
+  ∃ Z,
+    Differentiable ℂ Z ∧
+      (∀ (s : ℂ), 1 < s.re → Z s = (s - 1) * NumberField.dedekindZeta K s) ∧
+        ∀ (s : ℂ), 0 < s.re → Z s = 0 → s.re = 1 / 2
+Theorems.exists_continuation_dedekindZeta : ∀ (K : Type) [inst : Field K] [inst_1 : NumberField K],
+  ∃ ζ, DifferentiableOn ℂ ζ {1}ᶜ ∧ ∀ (s : ℂ), 1 < s.re → ζ s = NumberField.dedekindZeta K s
+def Statements.extendedRiemannHypothesis : Prop :=
+∀ (K : Type) [inst : Field K] [inst_1 : NumberField K] {ζ : ℂ → ℂ},
+  DifferentiableOn ℂ ζ {1}ᶜ →
+    (∀ (s : ℂ), 1 < s.re → ζ s = NumberField.dedekindZeta K s) → ∀ {s : ℂ}, ζ s = 0 → 0 < s.re → s.re < 1 → s.re = 1 / 2
+def Statements.extendedRiemannHypothesis_entire : Prop :=
+∀ (K : Type) [inst : Field K] [inst_1 : NumberField K],
+  ∃ Z,
+    Differentiable ℂ Z ∧
+      (∀ (s : ℂ), 1 < s.re → Z s = (s - 1) * NumberField.dedekindZeta K s) ∧
+        ∀ (s : ℂ), 0 < s.re → Z s = 0 → s.re = 1 / 2
