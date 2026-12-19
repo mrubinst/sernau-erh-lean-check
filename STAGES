@@ -67,3 +67,6 @@
 2026-12-19T16:27:21Z cpu162 artin: kernels finished
 2026-12-19T16:46:21Z cpu162 artin: comparator ok 1716s: Your solution is okay!
 2026-12-19T16:46:21Z cpu162 artin: finished
+2026-12-19T17:51:39Z cpu162 abc: added (not in the repository): CheckAbc.lean, comparator-abc.json, one lean_lib entry in lakefile.toml
+2026-12-19T17:51:40Z cpu162 abc: closure: 650 repository modules under the three abc files; 689 with Statements, Challenge and CheckAbc (161 not in the ERH closure); scan: axiom 10 sorry 288 admit 3 native_decide 0 implemented_by 0 extern 0 unsafe 0 ofReduceBool 0 run_cmd 0 initialize 0 addDecl 0 csimp 0 #eval 0 debug.skipKernelTC 0 opaque 0 macro 17 elab 0 syntax 2 axiom_decls 0 sorry_outside_challenge 0 
+2026-12-19T17:51:40Z cpu162 abc: build begin (lake build Theorems.Abc Theorems.AbcNumberField Theorems.AbcManyTerms CheckAbc)

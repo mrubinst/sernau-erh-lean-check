@@ -91,3 +91,26 @@ def IsArtinEulerFactor [NumberField K] [NumberField L] [IsGalois K L]
     Q.IsPrime ∧ Q.LiesOver v.asIdeal ∧ IsArithFrobAt (𝓞 K) σ Q ∧
       (∀ x, (F x : V) = ρ σ x) ∧ ∀ z, P z = LinearMap.det (1 - z • F)</code></pre>
 <p>That is: for some prime Q of L above v and some arithmetic Frobenius σ at Q (Mathlib's <code>IsArithFrobAt</code>), P(z) = det(1 − zF), where F is the restriction of ρ(σ) to the vectors fixed by the inertia group of Q. This is the classical Euler factor. The comparator checks that the theorems prove these statements, with this definition, from the three standard axioms; whether the definition is the right one is for the reader.</p>
+
+<h2 id="abc">Part 3: the <i>abc</i> conjecture</h2>
+<p>The fourteen theorems of <code>src/Theorems/Abc.lean</code>, <code>AbcNumberField.lean</code> and <code>AbcManyTerms.lean</code>. The four over ℤ, verbatim from <code>Statements.lean</code> (docstrings shortened); <code>radical</code> is Mathlib's radical (product of the distinct prime factors):</p>
+<pre><code>def abc : Prop :=
+  ∀ {ε : ℝ} (hε : 0 &lt; ε),
+    ∃ K : ℝ, ∀ a b c : ℕ, 0 &lt; a → 0 &lt; b → a.Coprime b → a + b = c →
+      c ≤ K * (radical (a * b * c) : ℕ) ^ (1 + ε)
+
+def abc_explicit : Prop :=
+  ∀ (n : ℕ) {a b c : ℕ} (ha : 0 &lt; a) (hb : 0 &lt; b) (coprime : a.Coprime b)
+    (add_eq : a + b = c),
+    c ≤ Real.exp (2 ^ 2 ^ (12 * n + 89)) * (radical (a * b * c) : ℕ) ^ (1 + 1 / (n + 1) : ℝ)
+
+def abc_finite : Prop :=
+  ∀ {ε : ℝ} (hε : 0 &lt; ε),
+    {(a, b, c) : ℕ × ℕ × ℕ | 0 &lt; a ∧ 0 &lt; b ∧ a.Coprime b ∧ a + b = c ∧
+      ((radical (a * b * c) : ℕ) : ℝ) ^ (1 + ε) &lt; c}.Finite
+
+def abc_int : Prop :=
+  ∀ {ε : ℝ} (hε : 0 &lt; ε),
+    ∃ K : ℝ, ∀ a b c : ℤ, a ≠ 0 → b ≠ 0 → c ≠ 0 → IsCoprime a b → a + b = c →
+      (max |a| (max |b| |c|) : ℤ) ≤ K * (radical (a * b * c) : ℤ) ^ (1 + ε)</code></pre>
+<p>The other ten: <code>abc_numberField</code> (abc over a number field, Vojta's form: the height of x is at most (1 + ε) times the sum of log N v over the primes where x or 1 − x is not a unit, plus a constant); <code>abc_numberField_of_finrank_le</code> (the same, uniformly in fields of bounded degree); <code>abc_numberField_explicit</code>, <code>abc_numberField_relative</code>, <code>abc_numberField_all_degrees</code>, <code>abc_numberField_all_degrees_two</code> (explicit constants, relative to a subfield, and uniform in the degree with exponents 1 + ε and 2 + ε); <code>unit_equation_finite</code> (the S-unit equation has finitely many solutions); <code>abc_many_terms</code>, <code>abc_many_terms_numberField</code>, <code>abc_many_terms_explicit</code> (abc for n + 1 terms). Their full statements are in <a href="https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/Statements.lean">Statements.lean</a>. The number-field forms use Mathlib's heights and two definitions of the repository, <code>logRadical</code> and <code>truncatedCount</code> (<code>src/Definitions/NumberField/Radical.lean</code>), which, like the Euler factors of part 2, a reader must check by hand.</p>

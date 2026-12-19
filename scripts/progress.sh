@@ -36,4 +36,19 @@ done
 l=$(grep "artin: comparator " $L/STAGES | tail -1)
 case "$l" in *" ok "*) v="passed";; *FAILED*) v="FAILED";; *begin*) v="running since $(echo "$l" | cut -c12-16) UTC";; *) v="not started";; esac
 echo "a_cmp=$v"
+# abc run
+A=$L/abc
+echo "b_total=$(wc -l < $A/abc.closure 2>/dev/null)"
+echo "b_only=$(wc -l < $A/abc.closure.only 2>/dev/null)"
+echo "b_replay_ok=$(cat $A/replay/ok 2>/dev/null | wc -l)"
+echo "b_replay_bad=$(cat $A/replay/bad 2>/dev/null | wc -l)"
+echo "b_export_sha=$(cat $A/kernels/export.sha256 2>/dev/null)"
+for k in lean paranoid lean4lean nanoda conleche conron; do
+  s=$(cat $A/kernels/$k.status 2>/dev/null); set -- $s
+  case "$1" in ok) v="passed ($2 s)";; FAIL) v="FAILED (exit code $2, after $3 s)";; running) v="running";; *) v="not started";; esac
+  echo "b_k_$k=$v"
+done
+l=$(grep "abc: comparator " $L/STAGES | tail -1)
+case "$l" in *" ok "*) v="passed";; *FAILED*) v="FAILED";; *begin*) v="running since $(echo "$l" | cut -c12-16) UTC";; *) v="not started";; esac
+echo "b_cmp=$v"
 echo "--- stages"; cat $L/STAGES
