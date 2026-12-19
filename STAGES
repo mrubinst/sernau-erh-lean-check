@@ -28,3 +28,12 @@
 2026-12-19T15:00:18Z cpu162 kernel paranoid begin
 2026-12-19T15:00:18Z cpu162 kernel lean4lean begin
 2026-12-19T15:00:18Z cpu162 kernel nanoda begin
+2026-12-19T15:00:45Z cpu162 kernel nanoda ok 27s
+2026-12-19T15:01:08Z cpu162 kernel conleche ok 50s
+2026-12-19T15:01:50Z cpu162 kernel conron ok 92s
+2026-12-19T15:03:47Z cpu162 replay done ok=581 bad=0
+2026-12-19T15:06:04Z cpu162 kernel lean ok 346s
+2026-12-19T15:07:03Z cpu162 kernel paranoid ok 405s
+2026-12-19T15:07:58Z cpu162 kernel lean4lean ok 460s
+2026-12-19T15:07:58Z cpu162 kernels finished
+2026-12-19T15:07:58Z cpu162 post finished

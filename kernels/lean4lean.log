@@ -1,0 +1,14 @@
+[anonymous]:thmDecl FractionalIdeal.eq_one_div_of_mul_eq_one_right: lean4lean took 2941
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 1552
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 1111
+[anonymous]:thmDecl ModP.CenteredFamily.pencilFibre_smul_leAlong: lean4lean took 8259
+[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 67734
+[anonymous]:thmDecl ParabolicBundle.mulMatrix_mul_mulMatrix: lean4lean took 6533
+[anonymous]:thmDecl Tensor.Functional.exists_polarCoordinates._proof_1_3: lean4lean took 3452
+[anonymous]:thmDecl Gaussian.RankFamily.rotate_comm: lean4lean took 5367
+[anonymous]:thmDecl HeightUpperBound.exists_tentPair._proof_1_18: lean4lean took 1791
+[anonymous]:thmDecl HeightUpperBound.exists_tentPair._proof_1_11: lean4lean took 1236
+[anonymous]:thmDecl HeightUpperBound.coe_tent_eq_pow_sub_pow._proof_1_4: lean4lean took 1661
+[anonymous]:thmDecl HeightUpperBound.tent_le_add._proof_1_3: lean4lean took 3701
+[anonymous]:thmDecl FiltrationCone.SplittingHoms.IsFrobenius.samePairing_polygon: lean4lean took 1129
+checked 116923 declarations

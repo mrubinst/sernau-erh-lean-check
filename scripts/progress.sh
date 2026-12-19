@@ -7,6 +7,7 @@ b=$(grep -o "\[[0-9]*/[0-9]*\]" $L/build.log 2>/dev/null | tail -1 | tr -d "[]")
 echo "build_errors=$(grep -c "^error" $L/build.log 2>/dev/null)"
 echo "replay_ok=$(cat $L/replay/ok 2>/dev/null | wc -l)"
 echo "replay_bad=$(cat $L/replay/bad 2>/dev/null | wc -l)"
+echo "export_sha=$(cat $L/kernels/export.sha256 2>/dev/null)"
 echo "load=$(cut -d" " -f1 /proc/loadavg)"
 echo "now=$(date -u +"%Y-%m-%d %H:%M UTC")"
 for k in lean paranoid lean4lean nanoda conleche conron; do
