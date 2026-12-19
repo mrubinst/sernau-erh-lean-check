@@ -1,2 +1,4 @@
 [landrun:warn] 2026/12/19 09:59:13 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), abstract UNIX socket and signal scoping (ABI v6)
 WARNING: Sandbox disabled, this run is not trustworthy.
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
