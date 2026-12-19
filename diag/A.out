@@ -1,0 +1,96 @@
+def Statements.extendedRiemannHypothesis_entire : Prop :=
+∀ (K : Type) [inst : Field.{0} K] [inst_1 : @NumberField.{0} K inst],
+  @Exists.{1} (Complex → Complex) fun (Z : Complex → Complex) =>
+    And
+      (@Differentiable.{0, 0, 0} Complex
+        (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+        Complex.addCommGroup
+        (@Semiring.toModule.{0} Complex
+          (@CommSemiring.toSemiring.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex
+              (@Field.toSemifield.{0} Complex
+                (@NormedField.toField.{0} Complex
+                  (@NontriviallyNormedField.toNormedField.{0} Complex
+                    (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+        Complex Complex.addCommGroup
+        (@Semiring.toModule.{0} Complex
+          (@CommSemiring.toSemiring.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex
+              (@Field.toSemifield.{0} Complex
+                (@NormedField.toField.{0} Complex
+                  (@NontriviallyNormedField.toNormedField.{0} Complex
+                    (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+        Z)
+      (And
+        (∀ (s : Complex),
+          @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+              (Complex.re s) →
+            @Eq.{1} Complex (Z s)
+              (@HMul.hMul.{0, 0, 0} Complex Complex Complex (@instHMul.{0} Complex Complex.instMul)
+                (@HSub.hSub.{0, 0, 0} Complex Complex Complex (@instHSub.{0} Complex Complex.instSub) s
+                  (@OfNat.ofNat.{0} Complex (nat_lit 1) (@One.toOfNat1.{0} Complex Complex.instOne)))
+                (@NumberField.dedekindZeta.{0} K inst inst_1 s)))
+        (∀ (s : Complex),
+          @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+              (Complex.re s) →
+            @Eq.{1} Complex (Z s) (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero)) →
+              @Eq.{1} Real (Complex.re s)
+                (@HDiv.hDiv.{0, 0, 0} Real Real Real
+                  (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+                  (@OfNat.ofNat.{0} Real (nat_lit 2)
+                    (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast Statements.abc_explicit._proof_1)))))
+def Statements.exists_continuation_dedekindZeta : Prop :=
+∀ (K : Type) [inst : Field.{0} K] [inst_1 : @NumberField.{0} K inst],
+  @Exists.{1} (Complex → Complex) fun (ζ : Complex → Complex) =>
+    And
+      (@DifferentiableOn.{0, 0, 0} Complex
+        (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+        Complex.addCommGroup
+        (@Semiring.toModule.{0} Complex
+          (@CommSemiring.toSemiring.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex
+              (@Field.toSemifield.{0} Complex
+                (@NormedField.toField.{0} Complex
+                  (@NontriviallyNormedField.toNormedField.{0} Complex
+                    (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+        Complex Complex.addCommGroup
+        (@Semiring.toModule.{0} Complex
+          (@CommSemiring.toSemiring.{0} Complex
+            (@Semifield.toCommSemiring.{0} Complex
+              (@Field.toSemifield.{0} Complex
+                (@NormedField.toField.{0} Complex
+                  (@NontriviallyNormedField.toNormedField.{0} Complex
+                    (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField)))))))
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@CommCStarAlgebra.toNormedCommRing.{0} Complex instCommCStarAlgebraComplex))))))
+        ζ
+        (@Compl.compl.{0} (Set.{0} Complex) (@Set.instCompl.{0} Complex)
+          (@Singleton.singleton.{0, 0} Complex (Set.{0} Complex) (@Set.instSingletonSet.{0} Complex)
+            (@OfNat.ofNat.{0} Complex (nat_lit 1) (@One.toOfNat1.{0} Complex Complex.instOne)))))
+      (∀ (s : Complex),
+        @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))
+            (Complex.re s) →
+          @Eq.{1} Complex (ζ s) (@NumberField.dedekindZeta.{0} K inst inst_1 s))

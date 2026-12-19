@@ -37,3 +37,8 @@
 2026-12-19T15:07:58Z cpu162 kernel lean4lean ok 460s
 2026-12-19T15:07:58Z cpu162 kernels finished
 2026-12-19T15:07:58Z cpu162 post finished
+2026-12-19T15:26:01Z cpu162 comparator erh ok 1608s: Your solution is okay!
+2026-12-19T15:26:01Z cpu162 comparator erh-mathlib begin (lake comparator --paranoid --config comparator-erh-mathlib.json --inadvisably-no-sandbox, inside landrun)
+2026-12-19T15:28:48Z cpu162 comparator erh-mathlib FAILED rc=1 167s: Command exited with non-zero status 1
+2026-12-19T15:28:48Z cpu162 comparator finished
+2026-12-19T15:30:21Z cpu162 diagnosis of comparator erh-mathlib: with pp.all the two elaborations of the statements differ in one token, the name of the auto-generated proof of Nat.AtLeastTwo (1+1) (Statements.abc_explicit._proof_1 in Statements.lean, Statements.generalizedRiemannHypothesis._proof_1 in our copy); same type (diag/)
