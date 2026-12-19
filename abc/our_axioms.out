@@ -1,0 +1,135 @@
+'Theorems.abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.abc_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.abc_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.abc_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.abc_numberField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.abc_numberField_of_finrank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.abc_numberField_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.abc_numberField_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.abc_numberField_all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.abc_numberField_all_degrees_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.unit_equation_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.abc_many_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.abc_many_terms_numberField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.abc_many_terms_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Theorems.abc : ∀ {ε : ℝ},
+  0 < ε →
+    ∃ K,
+      ∀ (a b c : ℕ),
+        0 < a → 0 < b → a.Coprime b → a + b = c → ↑c ≤ K * ↑(UniqueFactorizationMonoid.radical (a * b * c)) ^ (1 + ε)
+Theorems.abc_explicit : ∀ (n : ℕ) {a b c : ℕ},
+  0 < a →
+    0 < b →
+      a.Coprime b →
+        a + b = c →
+          ↑c ≤ Real.exp (2 ^ 2 ^ (12 * n + 89)) * ↑(UniqueFactorizationMonoid.radical (a * b * c)) ^ (1 + 1 / (↑n + 1))
+@Theorems.abc_finite : ∀ {ε : ℝ},
+  0 < ε →
+    {(a, b, c) |
+        0 < a ∧
+          0 < b ∧ a.Coprime b ∧ a + b = c ∧ ↑(UniqueFactorizationMonoid.radical (a * b * c)) ^ (1 + ε) < ↑c}.Finite
+@Theorems.abc_int : ∀ {ε : ℝ},
+  0 < ε →
+    ∃ K,
+      ∀ (a b c : ℤ),
+        a ≠ 0 →
+          b ≠ 0 →
+            c ≠ 0 →
+              IsCoprime a b →
+                a + b = c → ↑(max |a| (max |b| |c|)) ≤ K * ↑(UniqueFactorizationMonoid.radical (a * b * c)) ^ (1 + ε)
+Theorems.abc_numberField : ∀ (K : Type) [inst : Field K] [inst_1 : NumberField K] {ε : ℝ},
+  0 < ε →
+    ∃ C,
+      ∀ (x : K),
+        x ≠ 0 →
+          x ≠ 1 →
+            ∀ (S : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K))),
+              (∀ v ∉ S,
+                  (IsDedekindDomain.HeightOneSpectrum.valuation K v) x = 1 ∧
+                    (IsDedekindDomain.HeightOneSpectrum.valuation K v) (1 - x) = 1) →
+                Height.logHeight₁ x ≤ (1 + ε) * ∑ v ∈ S, Real.log ↑(Ideal.absNorm v.asIdeal) + C
+Theorems.abc_numberField_of_finrank_le : ∀ (d : ℕ) {ε : ℝ},
+  0 < ε →
+    ∃ C,
+      ∀ (K : Type) [inst : Field K] [inst_1 : NumberField K],
+        Module.finrank ℚ K ≤ d →
+          ∀ (x : K),
+            x ≠ 0 →
+              x ≠ 1 →
+                ∀ (S : Finset (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K))),
+                  (∀ v ∉ S,
+                      (IsDedekindDomain.HeightOneSpectrum.valuation K v) x = 1 ∧
+                        (IsDedekindDomain.HeightOneSpectrum.valuation K v) (1 - x) = 1) →
+                    Height.logHeight₁ x ≤
+                      (1 + ε) * (∑ v ∈ S, Real.log ↑(Ideal.absNorm v.asIdeal) + Real.log |↑(NumberField.discr K)|) + C
+Theorems.abc_numberField_explicit : ∀ (n : ℕ) {K : Type} [inst : Field K] [inst_1 : NumberField K] {x : K},
+  x ≠ 0 →
+    x ≠ 1 →
+      NumberField.absLogHeight₁ x ≤
+        (1 + 1 / (↑n + 1)) * (NumberField.logRadical x + Real.log (NumberField.rootDiscr K)) +
+          2 ^ 2 ^ ((Module.finrank ℚ K + 3).factorial ^ 160 * (n + 2) ^ 2)
+Theorems.abc_numberField_relative : ∀ (n : ℕ) (k : Type) {K : Type} [inst : Field k] [inst_1 : NumberField k]
+  [inst_2 : Field K] [inst_3 : NumberField K] [inst_4 : Algebra k K] {x : K},
+  x ≠ 0 →
+    x ≠ 1 →
+      have E := 2 ^ ((Module.finrank k K + 3).factorial ^ 160 * (n + 2) ^ 2);
+      NumberField.absLogHeight₁ x ≤
+        (1 + 1 / (↑n + 1)) * (NumberField.logRadical x + Real.log (NumberField.rootDiscr K)) +
+          2 ^ E * ((1 + Real.log ↑(Module.finrank ℚ k)) ^ E + Real.log (NumberField.rootDiscr k))
+Theorems.abc_numberField_all_degrees : ∀ (n : ℕ) {K : Type} [inst : Field K] [inst_1 : NumberField K] {x : K},
+  x ≠ 0 →
+    x ≠ 1 →
+      NumberField.absLogHeight₁ x ≤
+        (1 + 1 / (↑n + 1)) * NumberField.logRadical x + 2 ^ (18 * n + 40) * Real.log (NumberField.rootDiscr K) +
+          2 ^ 2 ^ (12 * n + 89) * (1 + Real.log ↑(Module.finrank ℚ K)) ^ 2 ^ (6 * n + 31)
+Theorems.abc_numberField_all_degrees_two : ∀ (n : ℕ) {K : Type} [inst : Field K] [inst_1 : NumberField K] {x : K},
+  x ≠ 0 →
+    x ≠ 1 →
+      NumberField.absLogHeight₁ x ≤
+        (2 + 1 / (↑n + 1)) * (NumberField.logRadical x + Real.log (NumberField.rootDiscr K)) +
+          2 ^ (4096 * (n + 1)) ^ 9 * (1 + Real.log ↑(Module.finrank ℚ K)) ^ 2 ^ 22
+@Theorems.unit_equation_finite : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  {S : Set (IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K))},
+  S.Finite → ∀ {a b : K}, a ≠ 0 → b ≠ 0 → {(x, y) | x ∈ S.unit K ∧ y ∈ S.unit K ∧ a * ↑x + b * ↑y = 1}.Finite
+@Theorems.abc_many_terms : ∀ {n : ℕ},
+  1 ≤ n →
+    ∀ {ε : ℝ},
+      0 < ε →
+        ∃ K,
+          ∀ (x : Fin (n + 1) → ℤ),
+            Finset.univ.gcd x = 1 →
+              ∑ i, x i = 0 →
+                (∀ (I : Finset (Fin (n + 1))), I.Nonempty → I ≠ Finset.univ → ∑ i ∈ I, x i ≠ 0) →
+                  ∀ (i : Fin (n + 1)),
+                    |↑(x i)| ≤ K * ↑(UniqueFactorizationMonoid.radical (∏ j, x j)) ^ (↑(n.choose 2) + ε)
+Theorems.abc_many_terms_numberField : ∀ (K : Type) [inst : Field K] [inst_1 : NumberField K] {n : ℕ},
+  1 ≤ n →
+    ∀ {ε : ℝ},
+      0 < ε →
+        ∃ C,
+          ∀ (x : Fin (n + 1) → K),
+            ∑ i, x i = 0 →
+              (∀ (I : Finset (Fin (n + 1))), I.Nonempty → I ≠ Finset.univ → ∑ i ∈ I, x i ≠ 0) →
+                Height.logHeight x / ↑(Module.finrank ℚ K) ≤
+                  (↑(n.choose 2) + ε) *
+                      NumberField.truncatedCount
+                        {v |
+                          ∃ i j,
+                            (IsDedekindDomain.HeightOneSpectrum.valuation K v) (x i) ≠
+                              (IsDedekindDomain.HeightOneSpectrum.valuation K v) (x j)} +
+                    C
+@Theorems.abc_many_terms_explicit : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K] {n g κ : ℕ},
+  1 ≤ n →
+    (n + 5) ^ (n + 5) ≤ g →
+      2 ^ (2 ^ 160 * g ^ 19) ≤ κ →
+        ∀ {x : Fin (n + 1) → K},
+          ∑ i, x i = 0 →
+            (∀ (I : Finset (Fin (n + 1))), I.Nonempty → I ≠ Finset.univ → ∑ i ∈ I, x i ≠ 0) →
+              (1 - 1 / ↑g) * (Height.logHeight x / ↑(Module.finrank ℚ K)) ≤
+                (↑(n.choose 2) + 1 / ↑g) *
+                    NumberField.truncatedCount
+                      {v |
+                        ∃ i j,
+                          (IsDedekindDomain.HeightOneSpectrum.valuation K v) (x i) ≠
+                            (IsDedekindDomain.HeightOneSpectrum.valuation K v) (x j)} +
+                  ↑g * 2 ^ κ * ((1 + Real.log ↑(Module.finrank ℚ K)) ^ κ + Real.log (NumberField.rootDiscr K))

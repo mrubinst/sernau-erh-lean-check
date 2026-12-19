@@ -1,0 +1,10 @@
+[anonymous]:thmDecl FractionalIdeal.eq_one_div_of_mul_eq_one_right: lean4lean took 2989
+[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 67104
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 1459
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 1054
+[anonymous]:thmDecl Tensor.Functional.exists_polarCoordinates._proof_1_3: lean4lean took 3455
+[anonymous]:thmDecl Gaussian.RankFamily.rotate_comm: lean4lean took 6156
+[anonymous]:thmDecl ModP.CenteredFamily.pencilFibre_smul_leAlong: lean4lean took 8303
+[anonymous]:thmDecl ParabolicBundle.mulMatrix_mul_mulMatrix: lean4lean took 7006
+[anonymous]:thmDecl Polynomial.iterate_derivative_map: lean4lean took 18649
+checked 110953 declarations

@@ -70,3 +70,26 @@
 2026-12-19T17:51:39Z cpu162 abc: added (not in the repository): CheckAbc.lean, comparator-abc.json, one lean_lib entry in lakefile.toml
 2026-12-19T17:51:40Z cpu162 abc: closure: 650 repository modules under the three abc files; 689 with Statements, Challenge and CheckAbc (161 not in the ERH closure); scan: axiom 10 sorry 288 admit 3 native_decide 0 implemented_by 0 extern 0 unsafe 0 ofReduceBool 0 run_cmd 0 initialize 0 addDecl 0 csimp 0 #eval 0 debug.skipKernelTC 0 opaque 0 macro 17 elab 0 syntax 2 axiom_decls 0 sorry_outside_challenge 0 
 2026-12-19T17:51:40Z cpu162 abc: build begin (lake build Theorems.Abc Theorems.AbcNumberField Theorems.AbcManyTerms CheckAbc)
+2026-12-19T17:56:54Z cpu162 abc: build ok 314s (errors: 0)
+2026-12-19T17:57:03Z cpu162 abc: axioms rc=1: 0 of 14 theorems depend exactly on [propext, Classical.choice, Quot.sound]; sorryAx: 0
+2026-12-19T17:57:03Z cpu162 abc: export begin (leanexport CheckAbc, fourteen theorems)
+2026-12-19T17:57:03Z cpu162 abc: comparator begin (lake comparator --paranoid --config comparator-abc.json --inadvisably-no-sandbox, inside landrun)
+2026-12-19T17:57:03Z cpu162 abc: replay begin (689 modules, 64 at a time)
+2026-12-19T17:58:25Z cpu162 abc: export ok 81s 1.2G 22710979 lines sha256=9f7933b7195827d1
+2026-12-19T17:58:25Z cpu162 abc: kernel nanoda begin
+2026-12-19T17:58:25Z cpu162 abc: kernel lean begin
+2026-12-19T17:58:25Z cpu162 abc: kernel paranoid begin
+2026-12-19T17:58:25Z cpu162 abc: kernel conron begin
+2026-12-19T17:58:25Z cpu162 abc: kernel conleche begin
+2026-12-19T17:58:25Z cpu162 abc: kernel lean4lean begin
+2026-12-19T17:58:51Z cpu162 abc: kernel nanoda ok 26s
+2026-12-19T17:59:13Z cpu162 abc: kernel conleche ok 48s
+2026-12-19T17:59:48Z cpu162 abc: kernel conron ok 83s
+2026-12-19T18:02:19Z cpu162 abc: replay done ok=689 bad=0
+2026-12-19T18:03:53Z cpu162 abc: kernel lean ok 328s
+2026-12-19T18:04:51Z cpu162 abc: kernel paranoid ok 386s
+2026-12-19T18:05:54Z cpu162 abc: kernel lean4lean ok 449s
+2026-12-19T18:05:54Z cpu162 abc: kernels finished
+2026-12-19T18:22:42Z cpu162 abc: comparator ok 1539s: Your solution is okay!
+2026-12-19T18:22:42Z cpu162 abc: finished
+2026-12-19T18:23:32Z cpu162 abc: axioms rerun (the first file was malformed by our script) rc=0: 14 of 14 theorems depend exactly on [propext, Classical.choice, Quot.sound]; sorryAx: 0

@@ -1,0 +1,27 @@
+[landrun:warn] 2026/12/19 12:57:03 kernel supports Landlock ABI v4, so these default restrictions are not enforced: device ioctl (ABI v5), pathname UNIX socket connections (ABI v9), abstract UNIX socket and signal scoping (ABI v6)
+WARNING: Sandbox disabled, this run is not trustworthy.
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+	Command being timed: "/u/mrubinst/oaierh/tools/landrun --best-effort --rox / --rwx /tmp/mrubinst_claude_serh --rw /dev/null --unrestricted-network --env PATH --env HOME --env LEAN_ABORT_ON_PANIC --env TMPDIR=/tmp/mrubinst_claude_serh/tmp -- /u/mrubinst/.elan/bin/lake comparator --paranoid --config comparator-abc.json --inadvisably-no-sandbox"
+	User time (seconds): 3238.50
+	System time (seconds): 147.83
+	Percent of CPU this job got: 220%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 25:38.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8151856
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 6378905
+	Voluntary context switches: 663149
+	Involuntary context switches: 2571917
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 3270440
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
