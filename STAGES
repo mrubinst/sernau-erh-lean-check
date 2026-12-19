@@ -45,3 +45,25 @@
 2026-12-19T16:15:54Z cpu162 artin: added (not in the repository): CheckArtin.lean, comparator-artin.json, one lean_lib entry in lakefile.toml
 2026-12-19T16:15:55Z cpu162 artin: closure: 563 repository modules under Theorems.Artin; 601 with Statements, Challenge and CheckArtin (23 not in the ERH closure); scan: axiom 9 sorry 288 admit 1 native_decide 0 implemented_by 0 extern 0 unsafe 0 ofReduceBool 0 run_cmd 0 initialize 0 addDecl 0 csimp 0 #eval 0 debug.skipKernelTC 0 opaque 0 macro 17 elab 0 syntax 2 axiom_decls 0 sorry_outside_challenge 0 
 2026-12-19T16:15:55Z cpu162 artin: build begin (lake build Theorems.Artin CheckArtin)
+2026-12-19T16:17:36Z cpu162 artin: build ok 101s (errors: 0)
+2026-12-19T16:17:45Z cpu162 artin: axioms rc=0: 5 of 5 theorems depend exactly on [propext, Classical.choice, Quot.sound]; sorryAx: 0
+2026-12-19T16:17:45Z cpu162 artin: export begin (leanexport CheckArtin, five theorems)
+2026-12-19T16:17:45Z cpu162 artin: comparator begin (lake comparator --paranoid --config comparator-artin.json --inadvisably-no-sandbox, inside landrun)
+2026-12-19T16:17:45Z cpu162 artin: replay begin (601 modules, 64 at a time)
+2026-12-19T16:19:10Z cpu162 artin: export ok 85s 1.3G 24902479 lines sha256=28b8e65499065618
+2026-12-19T16:19:10Z cpu162 artin: kernel nanoda begin
+2026-12-19T16:19:10Z cpu162 artin: kernel lean begin
+2026-12-19T16:19:10Z cpu162 artin: kernel conleche begin
+2026-12-19T16:19:10Z cpu162 artin: kernel paranoid begin
+2026-12-19T16:19:10Z cpu162 artin: kernel lean4lean begin
+2026-12-19T16:19:10Z cpu162 artin: kernel conron begin
+2026-12-19T16:19:40Z cpu162 artin: kernel nanoda ok 30s
+2026-12-19T16:20:04Z cpu162 artin: kernel conleche ok 54s
+2026-12-19T16:20:53Z cpu162 artin: kernel conron ok 103s
+2026-12-19T16:22:58Z cpu162 artin: replay done ok=601 bad=0
+2026-12-19T16:25:28Z cpu162 artin: kernel lean ok 378s
+2026-12-19T16:26:35Z cpu162 artin: kernel paranoid ok 445s
+2026-12-19T16:27:21Z cpu162 artin: kernel lean4lean ok 491s
+2026-12-19T16:27:21Z cpu162 artin: kernels finished
+2026-12-19T16:46:21Z cpu162 artin: comparator ok 1716s: Your solution is okay!
+2026-12-19T16:46:21Z cpu162 artin: finished

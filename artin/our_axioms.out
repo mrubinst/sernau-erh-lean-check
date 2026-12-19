@@ -1,0 +1,62 @@
+'Theorems.artin_holomorphy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.artin_holomorphy_riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.exists_isArtinEulerFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.dedekind_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Theorems.brauer_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Theorems.artin_holomorphy : ∀ {K L V : Type} [inst : Field K] [inst_1 : NumberField K] [inst_2 : Field L]
+  [inst_3 : NumberField L] [inst_4 : Algebra K L] [inst_5 : IsGalois K L] [inst_6 : AddCommGroup V]
+  [inst_7 : Module ℂ V] [FiniteDimensional ℂ V] (ρ : Representation ℂ Gal(L/K) V) [ρ.IsIrreducible],
+  ρ ≠ 1 →
+    ∀ {P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K) → ℂ → ℂ},
+      (∀ (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)), ρ.IsArtinEulerFactor v (P v)) →
+        ∃ f,
+          Differentiable ℂ f ∧
+            ∀ (s : ℂ), 1 < s.re → HasProd (fun v => (P v (↑(Ideal.absNorm v.asIdeal) ^ (-s)))⁻¹) (f s)
+@Theorems.artin_holomorphy_riemannHypothesis : ∀ {K L V : Type} [inst : Field K] [inst_1 : NumberField K]
+  [inst_2 : Field L] [inst_3 : NumberField L] [inst_4 : Algebra K L] [inst_5 : IsGalois K L] [inst_6 : AddCommGroup V]
+  [inst_7 : Module ℂ V] [FiniteDimensional ℂ V] (ρ : Representation ℂ Gal(L/K) V)
+  {P : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K) → ℂ → ℂ},
+  (∀ (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)), ρ.IsArtinEulerFactor v (P v)) →
+    ∃ f,
+      Differentiable ℂ f ∧
+        (∀ (s : ℂ),
+            1 < s.re →
+              HasProd (fun v => (P v (↑(Ideal.absNorm v.asIdeal) ^ (-s)))⁻¹)
+                (f s / (s - 1) ^ Module.finrank ℂ ↥ρ.invariants)) ∧
+          ∀ (s : ℂ), 0 < s.re → f s = 0 → s.re = 1 / 2
+@Theorems.exists_isArtinEulerFactor : ∀ {K L V : Type} [inst : Field K] [inst_1 : NumberField K] [inst_2 : Field L]
+  [inst_3 : NumberField L] [inst_4 : Algebra K L] [inst_5 : IsGalois K L] [inst_6 : AddCommGroup V]
+  [inst_7 : Module ℂ V] (ρ : Representation ℂ Gal(L/K) V)
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)), ∃ P, ρ.IsArtinEulerFactor v P
+Theorems.dedekind_conjecture : ∀ (k K : Type) [inst : Field k] [inst_1 : NumberField k] [inst_2 : Field K]
+  [inst_3 : NumberField K] [Algebra k K],
+  ∃ g, Differentiable ℂ g ∧ ∀ (s : ℂ), 1 < s.re → g s = NumberField.dedekindZeta K s / NumberField.dedekindZeta k s
+@Theorems.brauer_conjecture : ∀ {Ω : Type} [inst : Field Ω] [inst_1 : CharZero Ω] (K M : IntermediateField ℚ Ω)
+  [inst_2 : NumberField ↥K] [inst_3 : NumberField ↥M] [inst_4 : NumberField ↥(K ⊔ M)] [inst_5 : NumberField ↥(K ⊓ M)],
+  ∃ g,
+    Differentiable ℂ g ∧
+      ∀ (s : ℂ),
+        1 < s.re →
+          g s =
+            NumberField.dedekindZeta (↥(K ⊔ M)) s * NumberField.dedekindZeta (↥(K ⊓ M)) s /
+              (NumberField.dedekindZeta (↥K) s * NumberField.dedekindZeta (↥M) s)
+def Representation.IsArtinEulerFactor.{u_1, u_2, u_3} : {K : Type u_1} →
+  {L : Type u_2} →
+    {V : Type u_3} →
+      [inst : Field K] →
+        [inst_1 : Field L] →
+          [inst_2 : Algebra K L] →
+            [inst_3 : AddCommGroup V] →
+              [inst_4 : Module ℂ V] →
+                [NumberField K] →
+                  [NumberField L] →
+                    [IsGalois K L] →
+                      Representation ℂ Gal(L/K) V →
+                        IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K) → (ℂ → ℂ) → Prop :=
+fun {K} {L} {V} [Field K] [Field L] [Algebra K L] [AddCommGroup V] [Module ℂ V] [NumberField K] [NumberField L]
+    [IsGalois K L] ρ v P =>
+  ∃ Q σ F,
+    Q.IsPrime ∧
+      Q.LiesOver v.asIdeal ∧
+        IsArithFrobAt (NumberField.RingOfIntegers K) σ Q ∧
+          (∀ (x : ↥(ρ.inertiaInvariants Q)), ↑(F x) = (ρ σ) ↑x) ∧ ∀ (z : ℂ), P z = LinearMap.det (1 - z • F)
