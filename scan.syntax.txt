@@ -1,0 +1,2 @@
+src/Lib/Circuit/Cost.lean:35:syntax "log_step" : tactic
+src/Lib/Elimination/Tactic.lean:119:syntax (name := tacticSmall) "small" : tactic

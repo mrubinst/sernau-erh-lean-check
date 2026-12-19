@@ -1,0 +1,23 @@
+#!/bin/bash
+L=/u/mrubinst/serh; W=/tmp/mrubinst_claude_serh/repo
+echo "commit=$(cat $L/commit.txt 2>/dev/null)"
+echo "total=$(wc -l < $L/erh.closure)"
+echo "riemann_total=$(wc -l < $L/riemann.closure)"
+b=$(grep -o "\[[0-9]*/[0-9]*\]" $L/build.log 2>/dev/null | tail -1 | tr -d "[]"); echo "build_jobs=${b:-0/0}"
+echo "build_errors=$(grep -c "^error" $L/build.log 2>/dev/null)"
+echo "replay_ok=$(cat $L/replay/ok 2>/dev/null | wc -l)"
+echo "replay_bad=$(cat $L/replay/bad 2>/dev/null | wc -l)"
+echo "load=$(cut -d" " -f1 /proc/loadavg)"
+echo "now=$(date -u +"%Y-%m-%d %H:%M UTC")"
+for k in lean paranoid lean4lean nanoda conleche conron; do
+  s=$(cat $L/kernels/$k.status 2>/dev/null); set -- $s
+  case "$1" in ok) v="passed ($2 s)";; FAIL) v="FAILED (exit code $2, after $3 s)";; running) v="running";; *) v="not started";; esac
+  echo "k_$k=$v"
+done
+for c in erh erh-mathlib; do
+  l=$(grep "comparator $c " $L/STAGES | tail -1)
+  case "$l" in *" ok "*) v="passed";; *FAILED*) v="FAILED";; *begin*) v="running since $(echo "$l" | cut -c12-16) UTC";; *) v="not started";; esac
+  echo "cmp_$c=$v"
+done
+echo "--- axioms"; cat $L/our_axioms.out 2>/dev/null | head -80
+echo "--- stages"; cat $L/STAGES

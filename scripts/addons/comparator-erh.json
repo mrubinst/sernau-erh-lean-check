@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "CheckERH",
+  "theorem_names": [
+    "Statements.riemannHypothesis.proof",
+    "Statements.generalizedRiemannHypothesis.proof",
+    "Statements.extendedRiemannHypothesis.proof",
+    "Statements.extendedRiemannHypothesis_entire.proof",
+    "Statements.exists_continuation_dedekindZeta.proof"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

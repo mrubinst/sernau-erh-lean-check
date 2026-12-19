@@ -1,0 +1,17 @@
+src/Lib/Circuit/Cost.lean:46:macro "log_bound" : tactic => `(tactic| (
+src/Lib/Circuit/Logic.lean:52:macro "level" : tactic => `(tactic| repeat' first
+src/Lib/Circuit/Logic.lean:73:macro (name := firstOrder) "first_order" : tactic => `(tactic| (
+src/Lib/Circuit/Logic.lean:83:macro "first_order" " [" hs:term,* "]" : tactic => `(tactic| (
+src/Lib/Elimination/Tactic.lean:122:macro "small_entries" : tactic => `(tactic| simp only [Matrix.mul_apply, Matrix.mulVec,
+src/Lib/Elimination/Tactic.lean:130:macro "small_card" : tactic => `(tactic| with_reducible first
+src/Lib/Elimination/Tactic.lean:148:macro "small_linear" : tactic => `(tactic| open scoped Size.Levels in
+src/Lib/Elimination/Tactic.lean:154:macro "small_by " h:term : tactic => `(tactic|
+src/Lib/Elimination/Tactic.lean:160:macro "small_norm" : tactic => `(tactic| solve | repeat' first
+src/Lib/Elimination/Tactic.lean:183:macro "small_dim" : tactic => `(tactic| first
+src/Lib/Elimination/Tactic.lean:200:macro "small_size" : tactic => `(tactic| first
+src/Lib/Elimination/Tactic.lean:220:macro "small_two_pow" : tactic => `(tactic| first
+src/Lib/Elimination/Tactic.lean:231:macro "small_real" : tactic => `(tactic| first
+src/Lib/Elimination/Tactic.lean:241:macro "small_ball" : tactic => `(tactic| first
+src/Lib/Elimination/Tactic.lean:260:macro "small_roots" : tactic => `(tactic| first
+src/Lib/Elimination/Tactic.lean:279:macro "small_level" : tactic => `(tactic|
+src/Lib/Elimination/Tactic.lean:328:macro "small" "[" facts:term,* "]" : tactic => `(tactic| focus

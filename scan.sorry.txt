@@ -1,0 +1,40 @@
+Challenge.lean:4:The theorems of `src/Theorems`, with `sorry` in place of their proofs, for `lake comparator` (see
+Challenge.lean:9:theorem Statements.abc.proof : Statements.abc := sorry
+Challenge.lean:10:theorem Statements.abc_explicit.proof : Statements.abc_explicit := sorry
+Challenge.lean:11:theorem Statements.abc_finite.proof : Statements.abc_finite := sorry
+Challenge.lean:12:theorem Statements.abc_int.proof : Statements.abc_int := sorry
+Challenge.lean:13:theorem Statements.abc_numberField.proof : Statements.abc_numberField := sorry
+Challenge.lean:15:  sorry
+Challenge.lean:16:theorem Statements.abc_numberField_explicit.proof : Statements.abc_numberField_explicit := sorry
+Challenge.lean:17:theorem Statements.abc_numberField_relative.proof : Statements.abc_numberField_relative := sorry
+Challenge.lean:19:  sorry
+Challenge.lean:21:  sorry
+Challenge.lean:22:theorem Statements.unit_equation_finite.proof : Statements.unit_equation_finite := sorry
+Challenge.lean:23:theorem Statements.abc_many_terms.proof : Statements.abc_many_terms := sorry
+Challenge.lean:24:theorem Statements.abc_many_terms_numberField.proof : Statements.abc_many_terms_numberField := sorry
+Challenge.lean:25:theorem Statements.abc_many_terms_explicit.proof : Statements.abc_many_terms_explicit := sorry
+Challenge.lean:27:  sorry
+Challenge.lean:28:theorem Statements.fermatLastTheoremFor_of_lt.proof : Statements.fermatLastTheoremFor_of_lt := sorry
+Challenge.lean:29:theorem Statements.fermat_catalan.proof : Statements.fermat_catalan := sorry
+Challenge.lean:30:theorem Statements.generalized_fermat.proof : Statements.generalized_fermat := sorry
+Challenge.lean:31:theorem Statements.beal_finite.proof : Statements.beal_finite := sorry
+Challenge.lean:32:theorem Statements.pillai.proof : Statements.pillai := sorry
+Challenge.lean:33:theorem Statements.pillai_perfect_powers.proof : Statements.pillai_perfect_powers := sorry
+Challenge.lean:34:theorem Statements.hall.proof : Statements.hall := sorry
+Challenge.lean:35:theorem Statements.mordell_equation_finite.proof : Statements.mordell_equation_finite := sorry
+Challenge.lean:36:theorem Statements.mahler_waring.proof : Statements.mahler_waring := sorry
+Challenge.lean:37:theorem Statements.infinite_non_wieferich.proof : Statements.infinite_non_wieferich := sorry
+Challenge.lean:38:theorem Statements.powerful_triples_finite.proof : Statements.powerful_triples_finite := sorry
+Challenge.lean:39:theorem Statements.erdos_woods.proof : Statements.erdos_woods := sorry
+Challenge.lean:40:theorem Statements.erdos_woods_finite.proof : Statements.erdos_woods_finite := sorry
+Challenge.lean:41:theorem Statements.brocard_finite.proof : Statements.brocard_finite := sorry
+Challenge.lean:42:theorem Statements.fermat_surface_finite.proof : Statements.fermat_surface_finite := sorry
+Challenge.lean:43:theorem Statements.fermat_surface_effective.proof : Statements.fermat_surface_effective := sorry
+Challenge.lean:44:theorem Statements.four_term_height_le.proof : Statements.four_term_height_le := sorry
+Challenge.lean:45:theorem Statements.erdos_szemeredi.proof : Statements.erdos_szemeredi := sorry
+Challenge.lean:46:theorem Statements.erdos_szemeredi_iterated.proof : Statements.erdos_szemeredi_iterated := sorry
+Challenge.lean:47:theorem Statements.erdos_szemeredi_explicit.proof : Statements.erdos_szemeredi_explicit := sorry
+Challenge.lean:48:theorem Statements.erdos_szemeredi_three_sets.proof : Statements.erdos_szemeredi_three_sets := sorry
+Challenge.lean:49:theorem Statements.szpiro.proof : Statements.szpiro := sorry
+Challenge.lean:50:theorem Statements.szpiro_explicit.proof : Statements.szpiro_explicit := sorry
+Challenge.lean:51:theorem Statements.szpiro_semistable.proof : Statements.szpiro_semistable := sorry

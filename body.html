@@ -1,0 +1,42 @@
+<h2 id="statements">What exactly is claimed</h2>
+<p>The repository <a href="https://github.com/lsernau/abc-lean">lsernau/abc-lean</a> is a shorter, readable rewrite by Luke Sernau (with Claude) of the Lean proofs released by Levent Alp&ouml;ge et al. Its file <code>Statements.lean</code> states each theorem as a proposition, using only Mathlib and the definitions in <code>src/Definitions</code>; <code>Challenge.lean</code> lists the theorems with <code>sorry</code> in place of proofs; and <code>Check.lean</code> proves each proposition by the corresponding theorem of <code>src/Theorems</code>. We check the five theorems of <code>src/Theorems/Riemann.lean</code>. Their statements, verbatim from <code>Statements.lean</code> (docstrings shortened):</p>
+<pre><code>def riemannHypothesis : Prop :=
+  _root_.RiemannHypothesis
+
+def generalizedRiemannHypothesis : Prop :=
+  ∀ {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ}
+    (zero : χ.LFunction s = 0) (pos : 0 &lt; s.re) (lt_one : s.re &lt; 1),
+    s.re = 1 / 2
+
+def extendedRiemannHypothesis : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K] {ζ : ℂ → ℂ}
+    (differentiable : DifferentiableOn ℂ ζ {1}ᶜ)
+    (eq : ∀ s : ℂ, 1 &lt; s.re → ζ s = dedekindZeta K s) {s : ℂ}
+    (zero : ζ s = 0) (pos : 0 &lt; s.re) (lt_one : s.re &lt; 1),
+    s.re = 1 / 2
+
+def extendedRiemannHypothesis_entire : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K],
+    ∃ Z : ℂ → ℂ, Differentiable ℂ Z ∧ (∀ s : ℂ, 1 &lt; s.re → Z s = (s - 1) * dedekindZeta K s) ∧
+      ∀ s : ℂ, 0 &lt; s.re → Z s = 0 → s.re = 1 / 2
+
+def exists_continuation_dedekindZeta : Prop :=
+  ∀ (K : Type) [Field K] [NumberField K],
+    ∃ ζ : ℂ → ℂ, DifferentiableOn ℂ ζ {1}ᶜ ∧ ∀ s : ℂ, 1 &lt; s.re → ζ s = dedekindZeta K s</code></pre>
+<p><code>RiemannHypothesis</code> is Mathlib's definition: every zero of ζ other than −2, −4, … and other than the placeholder point <code>s = 1</code> has real part ½. The second statement is the same for the L-function of any Dirichlet character (primitive or not) in the strip 0 &lt; Re s &lt; 1. <code>dedekindZeta</code> is Mathlib's Dedekind zeta series, which is only the Dirichlet series; so the third statement speaks about every function holomorphic away from 1 that agrees with the series for Re s &gt; 1, and the fifth says that such a function exists (Hecke). The fourth says that (s − 1)ζ<sub>K</sub>(s) extends to an entire function whose zeros with positive real part lie on Re s = ½; in particular ζ<sub>K</sub> has no zero on Re s = 1.</p>
+<p>These five statements use only Mathlib: the first comparator run below uses the repository's own challenge file, and the second a challenge file that copies the five statements, verbatim, onto <code>import Mathlib</code> alone. Reading the statements is a human task; what the machine checks is that the proofs establish <em>these</em> statements from the three standard axioms.</p>
+
+<h2 id="scope">What we build</h2>
+<p>The repository has 2,515 Lean files for many theorems. <code>Theorems.Riemann</code> imports <strong>{{riemann_total}} modules</strong> of the repository (and Mathlib). With <code>Statements.lean</code>, its definitions, <code>Challenge.lean</code> and our solution file the closure is {{total}} modules (<a href="scripts/closure.py">closure.py</a>; list: <a href="erh.closure">erh.closure</a>; SHA-256 of every file of the repository: <a href="SHA256SUMS.sources">SHA256SUMS.sources</a>). We build these, not the whole repository.</p>
+<p>We add three files to the project, and nothing else is changed (<a href="scripts/build.sh">build.sh</a>, <a href="scripts/addons/">addons/</a>): <code>CheckERH.lean</code>, the part of the repository's <code>Check.lean</code> for these five theorems, copied verbatim, with imports <code>Theorems.Riemann</code> and <code>Statements</code> instead of everything; <code>ChallengeERHMathlib.lean</code>, described above; and two comparator configurations naming the five theorems <code>Statements.*.proof</code> and the three axioms.</p>
+<div class="kv">
+<div>Repository commit</div><div class="mono">{{commit}}</div>
+<div>Lean</div><div><code>leanprover/lean4:v4.36.0</code> (as pinned)</div>
+<div>Mathlib</div><div class="mono">fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (tag v4.36.0, as pinned), prebuilt files from Mathlib's cache</div>
+<div>Hardware</div><div>A university compute server (512 cores, 1.5 TB), local disk</div>
+<div>Tools</div><div>Everything comes with the Lean v4.36.0 toolchain: <code>lake comparator</code>, <code>leanexport</code>, <code>leanchecker</code>, <code>leanchecker-paranoid</code>, <code>lean4lean</code>, <code>nanoda_bin</code>, <code>con-leche</code>, <code>con-ron</code>. landrun 0.2.0 for the sandbox.</div>
+</div>
+
+<h2>What a successful check will and won't mean</h2>
+<p>If the build succeeds, the axioms are the standard three, and the kernels accept, then the five statements above are proved in Lean, on the assumptions that the Lean kernel is sound and that Mathlib's definitions (ζ, Dirichlet L-functions, the Dedekind zeta series, number fields) mean what they should. It says nothing about the other theorems of the repository.</p>
+<p>If a step fails, we report the failure and its cause as found. A failure of our build can come from our setup and need not be a defect in the proof.</p>

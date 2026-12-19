@@ -1,0 +1,9 @@
+src/Lib/CatZero/Basic.lean:22:The main axiom is `⟪z, x⟫ + ⟪z, y⟫ ≤ ⟪z, x ∔ y⟫` (`inner_add_inner_le`). Main results:
+src/New/Foundations/Filtration/BusemannPairing.lean:68:  `ν ‖x - x'‖² / 2`. The axiom says that the mixed difference
+src/New/ModP/CenteredPoint/Main.lean:54:those made from them by multiples and HN fibres (`centeredPoints`). The main axiom: if centered
+src/New/ModP/CenteredPoint/SelfSimilar.lean:12:which `ModP.Family` rests (`EntropyCone`). The hard axiom asks for a cone of *centered* filtrations,
+src/New/ModP/Family/Entropy.lean:15:`N N'`; it is `log 2` for `N = 2` by an axiom, so it is `log N` (`norm_one_sq`). Any other `Z` is
+src/New/ModP/Family/OppositeInfo.lean:19:`⟪y, 𝓘⁻(Z)⟫` are both superadditive in `y`, hence additive. The axiom
+src/New/Model/Adelic/Reduction.lean:22:the reduced filtrations form a Gaussian model over `k`, the *special fibre*. The main axiom is
+src/New/Model/Gaussian/Model/Basic.lean:85:  `log 2`, the variance of its Gaussian variable. No other axiom ties norms to variances. In step 5,
+src/New/Model/Gaussian/Model/Laws.lean:15:filtrations, with `g F(x) = F(g x)` (the axiom `filtration_smul`; `smul_filtration` for local
