@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "CheckArtin",
+  "theorem_names": [
+    "Statements.artin_holomorphy.proof",
+    "Statements.artin_holomorphy_riemannHypothesis.proof",
+    "Statements.exists_isArtinEulerFactor.proof",
+    "Statements.dedekind_conjecture.proof",
+    "Statements.brauer_conjecture.proof"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

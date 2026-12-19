@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sernau ERH Lean Check</title>
-<meta name="description" content="An independent check, on our own hardware, of the Lean 4 proofs of RH, GRH and the extended Riemann hypothesis in lsernau/abc-lean.">
+<title>Sernau L-function Lean Check</title>
+<meta name="description" content="An independent check, on our own hardware, of the Lean 4 proofs of RH, GRH, ERH, Artin&#x27;s conjecture and Dedekind&#x27;s conjecture in lsernau/abc-lean.">
 <style>
 :root{
   --bg:#fbfaf7; --fg:#1d1d1f; --muted:#5f6368; --line:#e3e0d8; --card:#ffffff;
@@ -57,39 +57,49 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <body>
 <main>
 
-<h1>An independent check of the Lean proof of the extended Riemann hypothesis in lsernau/abc-lean</h1>
-<p class="sub">Checking the Lean 4 proofs of the Riemann hypothesis, the generalized Riemann hypothesis for Dirichlet L-functions and the extended Riemann hypothesis for Dedekind zeta functions in <a href="https://github.com/lsernau/abc-lean">lsernau/abc-lean</a> (Luke Sernau's readable rewrite of the proofs released by Levent Alp&ouml;ge et al.). The check is complete; this page reports only our own runs. Last updated 2026-12-19 15:30 UTC.</p>
+<h1>An independent check of the Lean proofs of the extended Riemann hypothesis, Artin's conjecture and Dedekind's conjecture in lsernau/abc-lean</h1>
+<p class="sub">Part 1 checks the Lean 4 proofs of the Riemann hypothesis, the generalized Riemann hypothesis for Dirichlet L-functions and the extended Riemann hypothesis for Dedekind zeta functions; part 2 checks Artin's conjecture (holomorphy, with the Riemann hypothesis for Artin L-functions), Dedekind's conjecture and Brauer's problem. Both are in <a href="https://github.com/lsernau/abc-lean">lsernau/abc-lean</a> (Luke Sernau's readable rewrite of the proofs released by Levent Alp&ouml;ge et al.). Part 1 is complete; part 2 is in progress. This page reports only our own runs. Last updated 2026-12-19 16:17 UTC.</p>
 <p class="sub"><a href="https://www.math.uwaterloo.ca/~mrubinst/">Michael Rubinstein</a> &middot; <a href="https://github.com/mrubinst/sernau-erh-lean-check">GitHub repository</a> (scripts, logs and the source of this page) &middot; our earlier checks: <a href="https://mrubinst.github.io/openai-erh-lean-check/">openai-erh-lean-check</a>, <a href="https://mrubinst.github.io/grh-lean-compact-check/">grh-lean-compact-check</a>, <a href="https://mrubinst.github.io/grh-lean-verification/">grh-lean-verification</a></p>
 
 <div class="box status">
-  <span class="badge ok">Complete: all checks passed</span>
+  <span class="badge wait">Part 1 complete, part 2 running</span>
   <div>
-    <strong>Where things stand.</strong> All 581 modules of the closure compile with no errors; <code>#print axioms</code> reports only the three standard axioms for each of the five theorems; the kernel replay accepted every module; <strong>six independent checkers accepted the exported proof</strong> (nanoda, con-ron, con-leche, lean4lean, the Lean kernel and its paranoid build); and <strong><code>lake comparator --paranoid</code> accepted the five theorems against the repository's challenge file: &ldquo;Your solution is okay!&rdquo;</strong> No check of the proof failed.
+    <strong>Where things stand.</strong> <strong>Part 1 (RH, GRH, ERH): complete, every check passed.</strong> All 581 modules of the closure compile with no errors; <code>#print axioms</code> reports only the three standard axioms; the kernel replay accepted every module; six independent checkers accepted the exported proof; and <code>lake comparator --paranoid</code> accepted the five theorems against the repository's challenge file. <strong>Part 2 (Artin, Dedekind, Brauer): running</strong>; see the rows marked &ldquo;Part 2&rdquo; below.
     
-    <div style="font-size:.9rem;color:var(--muted)">All runs finished 2026-12-19 15:26 UTC. Last update 2026-12-19 15:30 UTC.</div>
+    <div style="font-size:.9rem;color:var(--muted)">All runs finished 2026-12-19 15:26 UTC. Last update 2026-12-19 16:17 UTC.</div>
   </div>
 </div>
 
 <h2>Checklist</h2>
 <table class="steps">
-<tr><td><span class="badge ok">Done</span></td><td><div class="what">Source fetched from the public repository</div>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Part 1: Source fetched from the public repository</div>
 <div class="how"><code>git clone https://github.com/lsernau/abc-lean</code> on 19 December 2026, 14:45 UTC, checked out at commit <span class="mono">6b1a33c1a32933e35fb9584b09ac00f74f4eea16</span> (18 December 2026; still the head of <code>main</code> when we started). 2,515 <code>.lean</code> files.</div></td></tr>
-<tr><td><span class="badge ok">Done</span></td><td><div class="what">The theorem statements say what they should</div>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Part 1: The theorem statements say what they should</div>
 <div class="how">Read by hand; see <a href="#statements">below</a>. RH is Mathlib's own <code>RiemannHypothesis</code>; GRH covers every Dirichlet character; ERH quantifies over every holomorphic continuation of Mathlib's Dedekind zeta series.</div></td></tr>
-<tr><td><span class="badge ok">Done</span></td><td><div class="what">Which modules the proof uses</div>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Part 1: Which modules the proof uses</div>
 <div class="how">542 modules of the repository under <code>Theorems.Riemann</code>, 581 with the statement, challenge and solution files; they import nothing outside the repository except Mathlib (<a href="#scope">details</a>).</div></td></tr>
-<tr><td><span class="badge ok">Done</span></td><td><div class="what">Static scan for unproved assumptions and kernel bypasses</div>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Part 1: Static scan for unproved assumptions and kernel bypasses</div>
 <div class="how">In the 581 files: no <code>axiom</code> declaration, and no <code>native_decide</code>, <code>implemented_by</code>, <code>extern</code>, <code>unsafe</code>, <code>ofReduceBool</code>, <code>run_cmd</code>, <code>initialize</code>, <code>addDecl</code>, <code>csimp</code>, <code>#eval</code>, <code>opaque</code> or <code>debug.skipKernelTC</code>. <code>sorry</code> occurs only in <code>Challenge.lean</code>, where it stands for the proofs to be supplied. The words &ldquo;axiom&rdquo; and &ldquo;admit&rdquo; occur only in comments. Two files define tactic macros (<code>Lib/Circuit</code>, <code>Lib/Elimination/Tactic</code>); tactics only produce terms that the kernel then checks. A text scan is a first filter; the authoritative checks are the rows below (<a href="scan.txt">scan.txt</a>).</div></td></tr>
-<tr><td><span class="badge ok">Done</span></td><td><div class="what">Compile</div>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Part 1: Compile</div>
 <div class="how"><strong>581 modules of the closure built, 0 errors</strong>, with Lean v4.36.0 against Mathlib's prebuilt cache: <code>lake build Statements Challenge ChallengeERHMathlib Theorems.Riemann CheckERH</code> took 11 min 11 s on cpu162 (finished 2026-12-19 14:58:40 UTC). <code>CheckERH.lean</code> compiles only if each of the five theorems has its stated type and depends only on the three standard axioms (<code>#guard_msgs</code> on <code>#print axioms</code>); it compiled.</div></td></tr>
-<tr><td><span class="badge ok">Done</span></td><td><div class="what"><code>#print axioms</code>, by us</div>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Part 1: <code>#print axioms</code>, by us</div>
 <div class="how">Our own file <a href="scripts/addons/OurAxioms.lean">OurAxioms.lean</a>: <strong>each of the five theorems depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code></strong>; no <code>sorryAx</code>. The printed types agree with the statements above. Output: <a href="our_axioms.out">our_axioms.out</a>.</div></td></tr>
-<tr><td><span class="badge ok">Done</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Part 1: Kernel replay of every module (<code>leanchecker</code>)</div>
 <div class="how">For each of the 581 modules, load its imports and re-add every declaration it defines through the Lean kernel. <strong>581 of 581 modules accepted, 0 rejected</strong> (finished 2026-12-19 15:03:47 UTC, 5 min, 64 at a time).</div></td></tr>
-<tr><td><span class="badge ok">Done</span></td><td><div class="what">Five independent kernels and the paranoid kernel on the export</div>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Part 1: Five independent kernels and the paranoid kernel on the export</div>
 <div class="how">The five theorems with everything they depend on (and the kernel's built-in constants, as the comparator does) were exported by <code>leanexport</code> of Lean v4.36.0: 23,040,922 lines, 1.2&nbsp;GB, sha256 <span class="mono">d007b2ce084ea7d5df96fd704c862b743db83971ba17323e1d1d128930822e8d</span>. Each checker shipped with Lean v4.36.0 then re-checked every declaration with its own implementation of the type theory, allowing only the three axioms. <strong>All six accepted.</strong><table class="k"><tr><td>nanoda (Rust)</td><td>passed (27 s)</td></tr><tr><td>con-ron</td><td>passed (92 s): accepted 116,922 declarations</td></tr><tr><td>con-leche</td><td>passed (50 s): accepted 116,922 declarations</td></tr><tr><td>lean4lean</td><td>passed (460 s): checked 116,923 declarations</td></tr><tr><td>Lean kernel on the export (<code>leanchecker --from-export</code>)</td><td>passed (346 s)</td></tr><tr><td>Lean kernel, paranoid build (<code>leanchecker-paranoid</code>)</td><td>passed (405 s)</td></tr></table>Logs: <a href="https://github.com/mrubinst/sernau-erh-lean-check/tree/main/kernels">kernels/</a>.</div></td></tr>
-<tr><td><span class="badge ok">Done</span></td><td><div class="what">Comparator, paranoid mode</div>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Part 1: Comparator, paranoid mode</div>
 <div class="how"><code>lake comparator --paranoid</code> (Lean v4.36.0) builds and exports the challenge and the solution, checks that each of the five theorems proves exactly the statement of the challenge file and uses only the three axioms, and runs Lean's kernel and all five external checkers (lean4lean, nanoda, con-leche, con-ron, the paranoid Lean kernel) on the export. <strong>With the repository's <code>Challenge.lean</code>: &ldquo;Your solution is okay!&rdquo;</strong>, every kernel accepting (27 min, finished 2026-12-19 15:26:01 UTC; log <a href="comparator.erh.log">comparator.erh.log</a>). The comparator's own sandbox (<code>bwrap</code>) cannot create user namespaces on this machine, so it ran with <code>--inadvisably-no-sandbox</code> inside a Landlock sandbox (landrun) allowing writes only in our working directory.<br><br><em>An extra run.</em> We also wrote <code>ChallengeERHMathlib.lean</code>, the five statements copied verbatim onto <code>import Mathlib</code> alone, to confirm that they do not depend on the repository's own definitions. The comparator rejected it at <code>extendedRiemannHypothesis_entire</code> (&ldquo;Const does not match&rdquo;). The cause is a name, not a statement: printing both elaborations in full (<code>pp.all</code>) shows they differ in exactly one token, the name of the auto-generated proof of <code>Nat.AtLeastTwo (1+1)</code> used for the numeral 2 in ½. Lean names such a proof after the first declaration in the file that needs it: <code>Statements.abc_explicit._proof_1</code> in the repository, <code>Statements.generalizedRiemannHypothesis._proof_1</code> in our copy; both have the same type. The comparator compares constants by name, so it rejects the copy. Everything else agrees, so the five statements indeed use Mathlib alone (<a href="https://github.com/mrubinst/sernau-erh-lean-check/tree/main/diag">diag/</a>).</div></td></tr>
+<tr><td><span class="badge ok">Done</span></td><td><div class="what">Part 2: statements and scope</div>
+<div class="how">The five theorems of <code>src/Theorems/Artin.lean</code>, statements <a href="#artin">below</a>. <code>Theorems.Artin</code> imports 563 modules of the repository; with the statement, challenge and solution files the closure is 601 modules, 23 of them not in part 1. Static scan: no <code>axiom</code> declaration, no <code>sorry</code> outside <code>Challenge.lean</code>, and none of the kernel-bypassing constructs listed in part 1. We add <code>CheckArtin.lean</code> (the part of <code>Check.lean</code> for these five theorems, verbatim) and <code>comparator-artin.json</code>.</div></td></tr>
+<tr><td><span class="badge wait">Running</span></td><td><div class="what">Part 2: compile and <code>#print axioms</code></div>
+<div class="how"><code>lake build Theorems.Artin CheckArtin</code> in the same tree as part 1; then our own <a href="scripts/addons/OurAxiomsArtin.lean">OurAxiomsArtin.lean</a> (output: <a href="artin/our_axioms.out">artin/our_axioms.out</a>).</div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what">Part 2: kernel replay of every module</div>
+<div class="how">Accepted: 0 of 601; rejected: 0.</div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what">Part 2: six checkers on the export</div>
+<div class="how"><table class="k"><tr><td>nanoda</td><td>not started</td></tr><tr><td>con-ron</td><td>not started</td></tr><tr><td>con-leche</td><td>not started</td></tr><tr><td>lean4lean</td><td>not started</td></tr><tr><td>Lean kernel on the export</td><td>not started</td></tr><tr><td>Lean kernel, paranoid build</td><td>not started</td></tr></table></div></td></tr>
+<tr><td><span class="badge wait">To do</span></td><td><div class="what">Part 2: comparator, paranoid mode</div>
+<div class="how"><code>lake comparator --paranoid</code> with the repository's <code>Challenge.lean</code>, inside landrun as in part 1: not started.</div></td></tr>
 </table>
 
 <h2 id="statements">What exactly is claimed</h2>
@@ -135,9 +145,61 @@ def exists_continuation_dedekindZeta : Prop :=
 <p>If the build succeeds, the axioms are the standard three, and the kernels accept, then the five statements above are proved in Lean, on the assumptions that the Lean kernel is sound and that Mathlib's definitions (ζ, Dirichlet L-functions, the Dedekind zeta series, number fields) mean what they should. It says nothing about the other theorems of the repository.</p>
 <p>If a step fails, we report the failure and its cause as found. A failure of our build can come from our setup and need not be a defect in the proof.</p>
 
+<h2 id="artin">Part 2: Artin's conjecture and Dedekind's conjecture</h2>
+<p>The five theorems of <code>src/Theorems/Artin.lean</code>, verbatim from <code>Statements.lean</code> (docstrings shortened). Here <code>Gal(L/K)</code> is Mathlib's Galois group, <code>HeightOneSpectrum (𝓞 K)</code> the nonzero primes of the ring of integers of K, and <code>dedekindZeta</code> Mathlib's Dedekind zeta series.</p>
+<pre><code>def artin_holomorphy : Prop :=
+  ∀ {K L V : Type} [Field K] [NumberField K] [Field L] [NumberField L]
+    [Algebra K L] [IsGalois K L] [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ Gal(L/K) V) [ρ.IsIrreducible] (nontrivial : ρ ≠ 1)
+    {P : HeightOneSpectrum (𝓞 K) → ℂ → ℂ} (euler : ∀ v, ρ.IsArtinEulerFactor v (P v)),
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ ∀ s : ℂ, 1 &lt; s.re →
+      HasProd (fun v ↦ (P v ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹) (f s)
+
+def artin_holomorphy_riemannHypothesis : Prop :=
+  ∀ {K L V : Type} [Field K] [NumberField K] [Field L]
+    [NumberField L] [Algebra K L] [IsGalois K L] [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (ρ : Representation ℂ Gal(L/K) V)
+    {P : HeightOneSpectrum (𝓞 K) → ℂ → ℂ} (euler : ∀ v, ρ.IsArtinEulerFactor v (P v)),
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧
+      (∀ s : ℂ, 1 &lt; s.re → HasProd (fun v ↦ (P v ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹)
+        (f s / (s - 1) ^ finrank ℂ ρ.invariants)) ∧
+      ∀ s : ℂ, 0 &lt; s.re → f s = 0 → s.re = 1 / 2
+
+def exists_isArtinEulerFactor : Prop :=
+  ∀ {K L V : Type} [Field K] [NumberField K] [Field L] [NumberField L]
+    [Algebra K L] [IsGalois K L] [AddCommGroup V] [Module ℂ V]
+    (ρ : Representation ℂ Gal(L/K) V) (v : HeightOneSpectrum (𝓞 K)),
+    ∃ P : ℂ → ℂ, ρ.IsArtinEulerFactor v P
+
+def dedekind_conjecture : Prop :=
+  ∀ (k K : Type) [Field k] [NumberField k] [Field K] [NumberField K]
+    [Algebra k K],
+    ∃ g : ℂ → ℂ, Differentiable ℂ g ∧
+      ∀ s : ℂ, 1 &lt; s.re → g s = dedekindZeta K s / dedekindZeta k s
+
+def brauer_conjecture : Prop :=
+  ∀ {Ω : Type} [Field Ω] [CharZero Ω] (K M : IntermediateField ℚ Ω)
+    [NumberField K] [NumberField M] [NumberField ↥(K ⊔ M)] [NumberField ↥(K ⊓ M)],
+    ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ ∀ s : ℂ, 1 &lt; s.re →
+      g s = dedekindZeta ↥(K ⊔ M) s * dedekindZeta ↥(K ⊓ M) s /
+        (dedekindZeta K s * dedekindZeta M s)</code></pre>
+<p>In words: (1) for a nontrivial irreducible representation ρ of Gal(L/K), the Artin L-function, defined for Re s &gt; 1 as the Euler product over the primes v of K, extends to an entire function (Artin's conjecture). (2) For any finite-dimensional ρ, with r the dimension of its invariants, (s − 1)<sup>r</sup>L(s, ρ) extends to an entire function whose zeros with positive real part lie on Re s = ½ (Artin's conjecture with the Riemann hypothesis). (3) The Euler factors exist at every prime, so (1) and (2) are not vacuous. (4) For any extension K/k of number fields, Galois or not, ζ<sub>K</sub>/ζ<sub>k</sub> extends to an entire function (Dedekind's conjecture). (5) For number fields K, M in a common field, ζ<sub>KM</sub>ζ<sub>K∩M</sub>/(ζ<sub>K</sub>ζ<sub>M</sub>) extends to an entire function (a problem of Brauer).</p>
+<p>The statements of (1)–(3) use one definition of the repository, <code>Representation.IsArtinEulerFactor</code> (file <code>src/Definitions/NumberField/ArtinLFunction.lean</code>, which imports only Mathlib); it is part of what a reader must check by hand. In full:</p>
+<pre><code>noncomputable def inertiaInvariants (ρ : Representation ℂ Gal(L/K) V) (Q : Ideal (𝓞 L)) :
+    Submodule ℂ V :=
+  invariants (ρ.comp (Q.inertia Gal(L/K)).subtype)
+
+def IsArtinEulerFactor [NumberField K] [NumberField L] [IsGalois K L]
+    (ρ : Representation ℂ Gal(L/K) V) (v : HeightOneSpectrum (𝓞 K)) (P : ℂ → ℂ) : Prop :=
+  ∃ (Q : Ideal (𝓞 L)) (σ : Gal(L/K)) (F : Module.End ℂ (ρ.inertiaInvariants Q)),
+    Q.IsPrime ∧ Q.LiesOver v.asIdeal ∧ IsArithFrobAt (𝓞 K) σ Q ∧
+      (∀ x, (F x : V) = ρ σ x) ∧ ∀ z, P z = LinearMap.det (1 - z • F)</code></pre>
+<p>That is: for some prime Q of L above v and some arithmetic Frobenius σ at Q (Mathlib's <code>IsArithFrobAt</code>), P(z) = det(1 − zF), where F is the restriction of ρ(σ) to the vectors fixed by the inertia group of Q. This is the classical Euler factor. The comparator checks that the theorems prove these statements, with this definition, from the three standard axioms; whether the definition is the right one is for the reader.</p>
+
 
 <h2>Log</h2>
 <ul class="log" id="log">
+<li><time>2026-12-19 16:16 UTC</time>Part 2 started: the five theorems of <code>src/Theorems/Artin.lean</code> (Artin's conjecture, with and without the Riemann hypothesis; Euler factors exist; Dedekind's conjecture; Brauer's problem). Scan clean; build started.</li>
 <li><time>2026-12-19 15:26 UTC</time><code>lake comparator --paranoid</code> with the repository's <code>Challenge.lean</code>: &ldquo;Your solution is okay!&rdquo; (27 min). lean4lean, nanoda, con-leche, con-ron, the paranoid Lean kernel and Lean's default kernel all accepted. Every check of the proof has passed.</li>
 <li><time>2026-12-19 15:35 UTC</time>Extra comparator run with our Mathlib-only copy of the statements: rejected because one auto-generated auxiliary proof has a different name in the copy (same type, <code>Nat.AtLeastTwo (1+1)</code>); the full terms otherwise agree token for token. See the comparator row and <a href="https://github.com/mrubinst/sernau-erh-lean-check/tree/main/diag">diag/</a>.</li>
 <li><time>2026-12-19 15:08 UTC</time>Export written (1.2 GB). All six checkers accepted it: nanoda 27 s, con-leche 50 s, con-ron 92 s (116,922 declarations), the Lean kernel 346 s, its paranoid build 405 s, lean4lean 460 s (116,923 declarations). Kernel replay: 581 of 581 modules accepted. The comparator is still running.</li>
@@ -194,6 +256,9 @@ def exists_continuation_dedekindZeta : Prop :=
 2026-12-19T15:28:48Z cpu162 comparator erh-mathlib FAILED rc=1 167s: Command exited with non-zero status 1
 2026-12-19T15:28:48Z cpu162 comparator finished
 2026-12-19T15:30:21Z cpu162 diagnosis of comparator erh-mathlib: with pp.all the two elaborations of the statements differ in one token, the name of the auto-generated proof of Nat.AtLeastTwo (1+1) (Statements.abc_explicit._proof_1 in Statements.lean, Statements.generalizedRiemannHypothesis._proof_1 in our copy); same type (diag/)
+2026-12-19T16:15:54Z cpu162 artin: added (not in the repository): CheckArtin.lean, comparator-artin.json, one lean_lib entry in lakefile.toml
+2026-12-19T16:15:55Z cpu162 artin: closure: 563 repository modules under Theorems.Artin; 601 with Statements, Challenge and CheckArtin (23 not in the ERH closure); scan: axiom 9 sorry 288 admit 1 native_decide 0 implemented_by 0 extern 0 unsafe 0 ofReduceBool 0 run_cmd 0 initialize 0 addDecl 0 csimp 0 #eval 0 debug.skipKernelTC 0 opaque 0 macro 17 elab 0 syntax 2 axiom_decls 0 sorry_outside_challenge 0 
+2026-12-19T16:15:55Z cpu162 artin: build begin (lake build Theorems.Artin CheckArtin)
 </code></pre>
 
 <footer>

@@ -42,3 +42,6 @@
 2026-12-19T15:28:48Z cpu162 comparator erh-mathlib FAILED rc=1 167s: Command exited with non-zero status 1
 2026-12-19T15:28:48Z cpu162 comparator finished
 2026-12-19T15:30:21Z cpu162 diagnosis of comparator erh-mathlib: with pp.all the two elaborations of the statements differ in one token, the name of the auto-generated proof of Nat.AtLeastTwo (1+1) (Statements.abc_explicit._proof_1 in Statements.lean, Statements.generalizedRiemannHypothesis._proof_1 in our copy); same type (diag/)
+2026-12-19T16:15:54Z cpu162 artin: added (not in the repository): CheckArtin.lean, comparator-artin.json, one lean_lib entry in lakefile.toml
+2026-12-19T16:15:55Z cpu162 artin: closure: 563 repository modules under Theorems.Artin; 601 with Statements, Challenge and CheckArtin (23 not in the ERH closure); scan: axiom 9 sorry 288 admit 1 native_decide 0 implemented_by 0 extern 0 unsafe 0 ofReduceBool 0 run_cmd 0 initialize 0 addDecl 0 csimp 0 #eval 0 debug.skipKernelTC 0 opaque 0 macro 17 elab 0 syntax 2 axiom_decls 0 sorry_outside_challenge 0 
+2026-12-19T16:15:55Z cpu162 artin: build begin (lake build Theorems.Artin CheckArtin)

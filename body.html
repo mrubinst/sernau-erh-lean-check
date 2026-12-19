@@ -40,3 +40,54 @@ def exists_continuation_dedekindZeta : Prop :=
 <h2>What a successful check will and won't mean</h2>
 <p>If the build succeeds, the axioms are the standard three, and the kernels accept, then the five statements above are proved in Lean, on the assumptions that the Lean kernel is sound and that Mathlib's definitions (ζ, Dirichlet L-functions, the Dedekind zeta series, number fields) mean what they should. It says nothing about the other theorems of the repository.</p>
 <p>If a step fails, we report the failure and its cause as found. A failure of our build can come from our setup and need not be a defect in the proof.</p>
+
+<h2 id="artin">Part 2: Artin's conjecture and Dedekind's conjecture</h2>
+<p>The five theorems of <code>src/Theorems/Artin.lean</code>, verbatim from <code>Statements.lean</code> (docstrings shortened). Here <code>Gal(L/K)</code> is Mathlib's Galois group, <code>HeightOneSpectrum (𝓞 K)</code> the nonzero primes of the ring of integers of K, and <code>dedekindZeta</code> Mathlib's Dedekind zeta series.</p>
+<pre><code>def artin_holomorphy : Prop :=
+  ∀ {K L V : Type} [Field K] [NumberField K] [Field L] [NumberField L]
+    [Algebra K L] [IsGalois K L] [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ Gal(L/K) V) [ρ.IsIrreducible] (nontrivial : ρ ≠ 1)
+    {P : HeightOneSpectrum (𝓞 K) → ℂ → ℂ} (euler : ∀ v, ρ.IsArtinEulerFactor v (P v)),
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ ∀ s : ℂ, 1 &lt; s.re →
+      HasProd (fun v ↦ (P v ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹) (f s)
+
+def artin_holomorphy_riemannHypothesis : Prop :=
+  ∀ {K L V : Type} [Field K] [NumberField K] [Field L]
+    [NumberField L] [Algebra K L] [IsGalois K L] [AddCommGroup V] [Module ℂ V]
+    [FiniteDimensional ℂ V] (ρ : Representation ℂ Gal(L/K) V)
+    {P : HeightOneSpectrum (𝓞 K) → ℂ → ℂ} (euler : ∀ v, ρ.IsArtinEulerFactor v (P v)),
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧
+      (∀ s : ℂ, 1 &lt; s.re → HasProd (fun v ↦ (P v ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹)
+        (f s / (s - 1) ^ finrank ℂ ρ.invariants)) ∧
+      ∀ s : ℂ, 0 &lt; s.re → f s = 0 → s.re = 1 / 2
+
+def exists_isArtinEulerFactor : Prop :=
+  ∀ {K L V : Type} [Field K] [NumberField K] [Field L] [NumberField L]
+    [Algebra K L] [IsGalois K L] [AddCommGroup V] [Module ℂ V]
+    (ρ : Representation ℂ Gal(L/K) V) (v : HeightOneSpectrum (𝓞 K)),
+    ∃ P : ℂ → ℂ, ρ.IsArtinEulerFactor v P
+
+def dedekind_conjecture : Prop :=
+  ∀ (k K : Type) [Field k] [NumberField k] [Field K] [NumberField K]
+    [Algebra k K],
+    ∃ g : ℂ → ℂ, Differentiable ℂ g ∧
+      ∀ s : ℂ, 1 &lt; s.re → g s = dedekindZeta K s / dedekindZeta k s
+
+def brauer_conjecture : Prop :=
+  ∀ {Ω : Type} [Field Ω] [CharZero Ω] (K M : IntermediateField ℚ Ω)
+    [NumberField K] [NumberField M] [NumberField ↥(K ⊔ M)] [NumberField ↥(K ⊓ M)],
+    ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ ∀ s : ℂ, 1 &lt; s.re →
+      g s = dedekindZeta ↥(K ⊔ M) s * dedekindZeta ↥(K ⊓ M) s /
+        (dedekindZeta K s * dedekindZeta M s)</code></pre>
+<p>In words: (1) for a nontrivial irreducible representation ρ of Gal(L/K), the Artin L-function, defined for Re s &gt; 1 as the Euler product over the primes v of K, extends to an entire function (Artin's conjecture). (2) For any finite-dimensional ρ, with r the dimension of its invariants, (s − 1)<sup>r</sup>L(s, ρ) extends to an entire function whose zeros with positive real part lie on Re s = ½ (Artin's conjecture with the Riemann hypothesis). (3) The Euler factors exist at every prime, so (1) and (2) are not vacuous. (4) For any extension K/k of number fields, Galois or not, ζ<sub>K</sub>/ζ<sub>k</sub> extends to an entire function (Dedekind's conjecture). (5) For number fields K, M in a common field, ζ<sub>KM</sub>ζ<sub>K∩M</sub>/(ζ<sub>K</sub>ζ<sub>M</sub>) extends to an entire function (a problem of Brauer).</p>
+<p>The statements of (1)–(3) use one definition of the repository, <code>Representation.IsArtinEulerFactor</code> (file <code>src/Definitions/NumberField/ArtinLFunction.lean</code>, which imports only Mathlib); it is part of what a reader must check by hand. In full:</p>
+<pre><code>noncomputable def inertiaInvariants (ρ : Representation ℂ Gal(L/K) V) (Q : Ideal (𝓞 L)) :
+    Submodule ℂ V :=
+  invariants (ρ.comp (Q.inertia Gal(L/K)).subtype)
+
+def IsArtinEulerFactor [NumberField K] [NumberField L] [IsGalois K L]
+    (ρ : Representation ℂ Gal(L/K) V) (v : HeightOneSpectrum (𝓞 K)) (P : ℂ → ℂ) : Prop :=
+  ∃ (Q : Ideal (𝓞 L)) (σ : Gal(L/K)) (F : Module.End ℂ (ρ.inertiaInvariants Q)),
+    Q.IsPrime ∧ Q.LiesOver v.asIdeal ∧ IsArithFrobAt (𝓞 K) σ Q ∧
+      (∀ x, (F x : V) = ρ σ x) ∧ ∀ z, P z = LinearMap.det (1 - z • F)</code></pre>
+<p>That is: for some prime Q of L above v and some arithmetic Frobenius σ at Q (Mathlib's <code>IsArithFrobAt</code>), P(z) = det(1 − zF), where F is the restriction of ρ(σ) to the vectors fixed by the inertia group of Q. This is the classical Euler factor. The comparator checks that the theorems prove these statements, with this definition, from the three standard axioms; whether the definition is the right one is for the reader.</p>
