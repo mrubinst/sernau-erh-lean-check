@@ -21,3 +21,10 @@
 2026-12-19T14:58:53Z cpu162 comparator finished
 2026-12-19T14:59:13Z cpu162 comparator rerun: the first attempt never started (landrun needs -- before the command; our script error)
 2026-12-19T14:59:13Z cpu162 comparator erh begin (lake comparator --paranoid --config comparator-erh.json --inadvisably-no-sandbox, inside landrun)
+2026-12-19T15:00:18Z cpu162 export ok 84s 1.2G 23040922 lines sha256=d007b2ce084ea7d5
+2026-12-19T15:00:18Z cpu162 kernel conron begin
+2026-12-19T15:00:18Z cpu162 kernel conleche begin
+2026-12-19T15:00:18Z cpu162 kernel lean begin
+2026-12-19T15:00:18Z cpu162 kernel paranoid begin
+2026-12-19T15:00:18Z cpu162 kernel lean4lean begin
+2026-12-19T15:00:18Z cpu162 kernel nanoda begin

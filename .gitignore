@@ -1,2 +1,5 @@
 remote.txt
 .DS_Store
+loop.sh
+loop.log
+STOP

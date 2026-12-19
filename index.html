@@ -64,7 +64,7 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <div class="box status">
   <span class="badge wait">In progress</span>
   <div>
-    <strong>Where things stand.</strong> Build finished with 0 errors; the five theorems use only the three standard axioms. Running now: the kernel replay of every module (66 of 581 accepted so far, 0 rejected), six checkers on the export, and the comparator in paranoid mode.
+    <strong>Where things stand.</strong> Build finished with 0 errors; the five theorems use only the three standard axioms. Running now: the kernel replay of every module (128 of 581 accepted so far, 0 rejected), six checkers on the export, and the comparator in paranoid mode.
     
     <div style="font-size:.9rem;color:var(--muted)">Kernels: nanoda not started; con-ron not started; con-leche not started; Lean not started; Lean paranoid not started; lean4lean not started. Comparator: running since 14:59 UTC / FAILED.</div>
   </div>
@@ -85,7 +85,7 @@ table.k{border-collapse:collapse;margin:.6em 0;font-size:.95em}table.k td{border
 <tr><td><span class="badge ok">Done</span></td><td><div class="what"><code>#print axioms</code>, by us</div>
 <div class="how">Our own file <a href="scripts/addons/OurAxioms.lean">OurAxioms.lean</a>: <strong>each of the five theorems depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code></strong>; no <code>sorryAx</code>. The printed types agree with the statements above. Output: <a href="our_axioms.out">our_axioms.out</a>.</div></td></tr>
 <tr><td><span class="badge wait">Running</span></td><td><div class="what">Kernel replay of every module (<code>leanchecker</code>)</div>
-<div class="how">For each of the 581 modules, load its imports and re-add every declaration it defines through the Lean kernel. Accepted: 66; rejected: 0.</div></td></tr>
+<div class="how">For each of the 581 modules, load its imports and re-add every declaration it defines through the Lean kernel. Accepted: 128; rejected: 0.</div></td></tr>
 <tr><td><span class="badge wait">Running</span></td><td><div class="what">Five independent kernels and the paranoid kernel on the export</div>
 <div class="how">The five theorems with everything they depend on are exported by <code>leanexport</code> (the exporter the comparator uses), and the export is read by each checker shipped with Lean v4.36.0, which re-checks every declaration with its own implementation of the type theory and allows only the three axioms.<table class="k"><tr><td>nanoda (Rust)</td><td>not started</td></tr><tr><td>con-ron</td><td>not started</td></tr><tr><td>con-leche</td><td>not started</td></tr><tr><td>lean4lean</td><td>not started</td></tr><tr><td>Lean kernel on the export (<code>leanchecker --from-export</code>)</td><td>not started</td></tr><tr><td>Lean kernel, paranoid build (<code>leanchecker-paranoid</code>)</td><td>not started</td></tr></table>Logs: <a href="https://github.com/mrubinst/sernau-erh-lean-check/tree/main/kernels">kernels/</a>.</div></td></tr>
 <tr><td><span class="badge wait">Running</span></td><td><div class="what">Comparator, paranoid mode</div>
